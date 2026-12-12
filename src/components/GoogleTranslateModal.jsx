@@ -61,6 +61,24 @@ const QUICK_PHRASES = {
   'motor': '电机 / 马达'
 };
 
+// 标准化语言代码，确保符合各大翻译引擎规范
+const normalizeLang = (lang) => {
+  if (lang === 'zh') return 'zh-CN';
+  return lang;
+};
+
+// HTML实体反转义辅助函数 (例如 &#39; -> '，&quot; -> ")
+const decodeHtmlEntities = (text) => {
+  if (!text) return '';
+  return text
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ');
+};
+
 export default function GoogleTranslateModal({ isOpen, onClose }) {
   const [sourceLang, setSourceLang] = useState('auto');
   const [targetLang, setTargetLang] = useState('en');
@@ -88,25 +106,42 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
       return;
     }
 
-    // 2. 调用公共高速翻译接口
+    // 2. 智能源语言判定与代码标准化
+    let finalSrc = srcL;
+    let finalTgt = tgtL;
+
+    if (srcL === 'auto') {
+      const hasChinese = /[\u4e00-\u9fa5]/.test(text);
+      if (hasChinese) {
+        finalSrc = 'zh-CN';
+        if (finalTgt === 'zh' || finalTgt === 'zh-CN') finalTgt = 'en';
+      } else {
+        finalSrc = 'autodetect';
+        if (finalTgt === 'auto') finalTgt = 'zh-CN';
+      }
+    } else {
+      finalSrc = normalizeLang(srcL);
+    }
+    finalTgt = normalizeLang(finalTgt);
+
+    // 3. 调用公共高速翻译接口 (MyMemory 智能翻译)
     try {
-      const s = srcL === 'auto' ? '' : srcL;
-      const t = tgtL;
-      const langPair = s ? `${s}|${t}` : `autodetect|${t}`;
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${langPair}`);
+      const langPair = `${finalSrc}|${finalTgt}`;
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langPair)}`);
       if (res.ok) {
         const data = await res.json();
         if (data?.responseData?.translatedText) {
-          setTranslatedText(data.responseData.translatedText);
+          const cleanedText = decodeHtmlEntities(data.responseData.translatedText);
+          setTranslatedText(cleanedText);
           setIsTranslating(false);
           return;
         }
       }
     } catch (err) {
-      console.warn('API翻译不可用，切换为纯文本模式');
+      console.warn('在线翻译API调用异常，启用智能兜底', err);
     }
 
-    // 兜底友好展示
+    // 4. 兜底保障输出
     setTranslatedText(`[实时翻译]：${text}`);
     setIsTranslating(false);
   };
@@ -122,7 +157,7 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
     setIsTranslating(true);
     const timer = setTimeout(() => {
       performTranslation(sourceText, sourceLang, targetLang);
-    }, 350);
+    }, 300);
 
     return () => clearTimeout(timer);
   }, [sourceText, sourceLang, targetLang]);
