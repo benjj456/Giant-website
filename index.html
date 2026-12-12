@@ -7,9 +7,135 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <title>B2B销售协同工作台 - 客户跟进与商机管理系统</title>
+    <style>
+      /* 首屏极速纯 CSS 样式，无需等待任何外部 JS/CSS 下载即可立刻呈现 */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #1e293b; }
+      #root:empty { display: block; min-height: 100vh; }
+      .app-skeleton-loader {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 50% 30%, #f1f5f9 0%, #e2e8f0 100%);
+      }
+      .app-loader-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        padding: 36px 32px;
+        max-width: 440px;
+        width: 100%;
+        text-align: center;
+      }
+      .app-logo-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 900;
+        margin: 0 auto 16px;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      }
+      .app-loader-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 6px;
+      }
+      .app-loader-desc {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+      .app-progress-bar {
+        width: 100%;
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .app-progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 40%;
+        background: linear-gradient(90deg, #2563eb, #06b6d4);
+        border-radius: 999px;
+        animation: progressMove 1.8s ease-in-out infinite;
+      }
+      @keyframes progressMove {
+        0% { left: -40%; width: 30%; }
+        50% { left: 40%; width: 50%; }
+        100% { left: 100%; width: 30%; }
+      }
+      .app-loader-subtext {
+        font-size: 11px;
+        color: #94a3b8;
+      }
+      .timeout-tip-btn {
+        display: none;
+        margin-top: 18px;
+        padding: 10px 16px;
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.2s;
+      }
+      .timeout-tip-btn:hover {
+        background: #1d4ed8;
+      }
+    </style>
   </head>
   <body class="bg-slate-100 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx?v=20261212_v2"></script>
+    <div id="root">
+      <!-- 极速首屏占位骨架屏：React 渲染完成后会自动替换此部分 -->
+      <div class="app-skeleton-loader">
+        <div class="app-loader-card">
+          <div class="app-logo-badge">⚡</div>
+          <h1 class="app-loader-title">B2B 销售协同工作台</h1>
+          <p class="app-loader-desc">客户管理 · 机械价格库 · 中通运费核算系统<br/>正在极速初始化核心组件与本地数据...</p>
+          <div class="app-progress-bar">
+            <div class="app-progress-fill"></div>
+          </div>
+          <p class="app-loader-subtext" id="loader-status-text">首次加载正在同步云端缓存，请稍候...</p>
+          <button id="force-reload-btn" class="timeout-tip-btn" onclick="handleHardReload()">
+            网络较慢？点击此处一键强制刷新
+          </button>
+        </div>
+      </div>
+      <script>
+        // 若超过 8 秒未挂载，主动展示网络较慢提示与一键刷新按钮
+        setTimeout(function() {
+          var btn = document.getElementById('force-reload-btn');
+          var text = document.getElementById('loader-status-text');
+          if (btn && text) {
+            btn.style.display = 'block';
+            text.innerText = '资源正在加载中，若长时间停留可点击下方按钮刷新';
+          }
+        }, 8000);
+        function handleHardReload() {
+          window.location.reload(true);
+        }
+      </script>
+    </div>
+    <script type="module" src="/src/main.jsx?v=20261212_v3"></script>
   </body>
 </html>

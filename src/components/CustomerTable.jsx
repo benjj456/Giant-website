@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Building2, 
   User, 
@@ -18,6 +18,9 @@ import {
   Tag,
   DollarSign,
   ChevronRight,
+  ChevronLeft,
+  ChevronsLeft,
+  ChevronsRight,
   Sparkles,
   Edit2,
   Edit3,
@@ -51,6 +54,15 @@ export default function CustomerTable({
   const [sortBy, setSortBy] = useState('nextFollowUp'); // nextFollowUp, lastFollowUp, amount, code
   const [copiedKey, setCopiedKey] = useState(null);
 
+  // 客户端分页：优化大批量客户渲染性能，杜绝卡顿白屏
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(30); // 默认每页 30 条
+
+  // 当筛选条件或数据发生变化时，重置回第一页
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterTier, filterStage, filterType, activeListCategory, sortBy, customers.length]);
+
   const handleCopy = (text, key) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
@@ -70,18 +82,28 @@ export default function CustomerTable({
   };
 
   // Sort customers
-  const sortedCustomers = [...customers].sort((a, b) => {
-    if (sortBy === 'code') {
-      return (a.code || '').localeCompare(b.code || '');
-    }
-    if (sortBy === 'amount') {
-      return (Number(b.estimatedAmount) || 0) - (Number(a.estimatedAmount) || 0);
-    }
-    if (sortBy === 'lastFollowUp') {
-      return (b.lastFollowUp || '').localeCompare(a.lastFollowUp || '');
-    }
-    return (a.nextFollowUp || '').localeCompare(b.nextFollowUp || '');
-  });
+  const sortedCustomers = useMemo(() => {
+    return [...customers].sort((a, b) => {
+      if (sortBy === 'code') {
+        return (a.code || '').localeCompare(b.code || '');
+      }
+      if (sortBy === 'amount') {
+        return (Number(b.estimatedAmount) || 0) - (Number(a.estimatedAmount) || 0);
+      }
+      if (sortBy === 'lastFollowUp') {
+        return (b.lastFollowUp || '').localeCompare(a.lastFollowUp || '');
+      }
+      return (a.nextFollowUp || '').localeCompare(b.nextFollowUp || '');
+    });
+  }, [customers, sortBy]);
+
+  // 分页数据截取
+  const totalPages = Math.max(1, Math.ceil(sortedCustomers.length / (pageSize > 0 ? pageSize : 1)));
+  const paginatedCustomers = useMemo(() => {
+    if (pageSize === -1) return sortedCustomers;
+    const start = (currentPage - 1) * pageSize;
+    return sortedCustomers.slice(start, start + pageSize);
+  }, [sortedCustomers, currentPage, pageSize]);
 
   // Calculate counts for each list category
   const counts = {
@@ -296,14 +318,15 @@ export default function CustomerTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {sortedCustomers.map((c, index) => {
+              {paginatedCustomers.map((c, index) => {
                 const cc = migrateCustomerType(c);
                 const dormantDays = getDormantDays(c.lastFollowUp);
                 const isDormant = dormantDays >= 7 && c.stage !== '已成交';
                 const tierInfo = TIER_CONFIG[c.tier] || { label: c.tier, badge: 'bg-slate-100 text-slate-700' };
                 const stageBadge = STAGE_CONFIG[c.stage] || 'bg-slate-100 text-slate-700';
                 const typeInfo = CUSTOMER_TYPE_CONFIG[cc.type] || CUSTOMER_TYPE_CONFIG.POTENTIAL;
-                const displayCode = c.code || `${codePrefix}${String(index + 1).padStart(3, '0')}`;
+                const globalIndex = pageSize === -1 ? index : (currentPage - 1) * pageSize + index;
+                const displayCode = c.code || `${codePrefix}${String(globalIndex + 1).padStart(3, '0')}`;
 
                 return (
                   <tr 
@@ -492,6 +515,83 @@ export default function CustomerTable({
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {/* 分页控制栏：大幅提升700+客户数据浏览性能 */}
+      {sortedCustomers.length > 0 && (
+        <div className="px-4 py-3 bg-slate-50/90 border-t border-slate-200 flex items-center justify-between flex-wrap gap-3 text-xs text-slate-600 rounded-b-2xl">
+          <div className="flex items-center gap-2">
+            <span>
+              显示 {pageSize === -1 ? 1 : (currentPage - 1) * pageSize + 1} - {pageSize === -1 ? sortedCustomers.length : Math.min(currentPage * pageSize, sortedCustomers.length)} 条，
+              共 <strong className="text-slate-900 font-bold">{sortedCustomers.length}</strong> 位客户
+            </span>
+            <div className="flex items-center gap-1 ml-2">
+              <span className="text-slate-400">每页:</span>
+              <select
+                value={pageSize}
+                onChange={(e) => {
+                  setPageSize(Number(e.target.value));
+                  setCurrentPage(1);
+                }}
+                className="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-xs text-slate-700 font-medium focus:outline-none"
+              >
+                <option value={20}>20条</option>
+                <option value={30}>30条</option>
+                <option value={50}>50条</option>
+                <option value={100}>100条</option>
+                <option value={-1}>全部</option>
+              </select>
+            </div>
+          </div>
+
+          {pageSize !== -1 && totalPages > 1 && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(1)}
+                className="p-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                title="第一页"
+              >
+                <ChevronsLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                className="px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                title="上一页"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span>上一页</span>
+              </button>
+
+              <span className="px-2 font-semibold text-slate-700">
+                第 {currentPage} / {totalPages} 页
+              </span>
+
+              <button
+                type="button"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                className="px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                title="下一页"
+              >
+                <span>下一页</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(totalPages)}
+                className="p-1 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+                title="最后一页"
+              >
+                <ChevronsRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       )}
 

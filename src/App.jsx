@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import StatsOverview from './components/StatsOverview';
 import CustomerTable from './components/CustomerTable';
@@ -15,11 +15,20 @@ import HolidayModal from './components/HolidayModal';
 import CalculatorModal from './components/CalculatorModal';
 import ExchangeRateModal from './components/ExchangeRateModal';
 import ShippingCalculatorModal from './components/ShippingCalculatorModal';
-import GoogleTranslateModal from './components/GoogleTranslateModal';
-import WorldMapModal from './components/WorldMapModal';
-import ZhongtongWorkbench from './components/ZhongtongWorkbench';
-import ProductQuotationWorkbench from './components/ProductQuotationWorkbench';
-import ProductKnowledgeWorkbench from './components/ProductKnowledgeWorkbench';
+
+// 大型独立功能组件与模态框采用动态按需懒加载，大幅减轻首屏体积并防止白屏
+const GoogleTranslateModal = lazy(() => import('./components/GoogleTranslateModal'));
+const WorldMapModal = lazy(() => import('./components/WorldMapModal'));
+const ZhongtongWorkbench = lazy(() => import('./components/ZhongtongWorkbench'));
+const ProductQuotationWorkbench = lazy(() => import('./components/ProductQuotationWorkbench'));
+const ProductKnowledgeWorkbench = lazy(() => import('./components/ProductKnowledgeWorkbench'));
+
+const TabLoadingFallback = () => (
+  <div className="p-16 text-center text-slate-400 space-y-3 bg-white rounded-2xl border border-slate-200 shadow-2xs">
+    <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p className="text-xs font-bold text-slate-600">正在按需加载工作台模块...</p>
+  </div>
+);
 
 import { INITIAL_CUSTOMERS, INITIAL_TASKS, migrateCustomerType } from './data/mockData';
 import { exportCustomersToExcel, exportTasksToExcel } from './utils/excelExport';
@@ -571,17 +580,23 @@ export default function App() {
 
           {/* Tab 6: Zhongtong Domestic Shipping Workbench */}
           {activeTab === 'shipping' && (
-            <ZhongtongWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            <Suspense fallback={<TabLoadingFallback />}>
+              <ZhongtongWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            </Suspense>
           )}
 
           {/* Tab 7: Product Pricing & Quotation Workbench */}
           {activeTab === 'quotation' && (
-            <ProductQuotationWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            <Suspense fallback={<TabLoadingFallback />}>
+              <ProductQuotationWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            </Suspense>
           )}
 
           {/* Tab 8: Product Selling Points, After-sales FAQ & Scripts (Photos/Files Support) */}
           {activeTab === 'knowledge' && (
-            <ProductKnowledgeWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            <Suspense fallback={<TabLoadingFallback />}>
+              <ProductKnowledgeWorkbench onNavigateTab={(tab) => setActiveTab(tab)} />
+            </Suspense>
           )}
 
         </main>
@@ -721,16 +736,24 @@ export default function App() {
       />
 
       {/* Global Multi-language Google Translate Modal */}
-      <GoogleTranslateModal
-        isOpen={isGoogleTranslateOpen}
-        onClose={() => setIsGoogleTranslateOpen(false)}
-      />
+      {isGoogleTranslateOpen && (
+        <Suspense fallback={null}>
+          <GoogleTranslateModal
+            isOpen={isGoogleTranslateOpen}
+            onClose={() => setIsGoogleTranslateOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Global World Map & Google Maps Locator Modal */}
-      <WorldMapModal
-        isOpen={isWorldMapOpen}
-        onClose={() => setIsWorldMapOpen(false)}
-      />
+      {isWorldMapOpen && (
+        <Suspense fallback={null}>
+          <WorldMapModal
+            isOpen={isWorldMapOpen}
+            onClose={() => setIsWorldMapOpen(false)}
+          />
+        </Suspense>
+      )}
 
     </div>
   );
