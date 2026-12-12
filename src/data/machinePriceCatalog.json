@@ -1,0 +1,2152 @@
+[
+  {
+    "id": "prod-mach-1",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-A2201",
+    "name": "PYM-A2201 (600KGS)",
+    "spec": "600KGS",
+    "unit": "台",
+    "basePriceRmb": 478,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 478
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 468
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 458
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 438
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 428
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 418
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-2",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-A2203",
+    "name": "PYM-A2203 (800KGS)",
+    "spec": "800KGS",
+    "unit": "台",
+    "basePriceRmb": 532,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 532
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 512
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 502
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 492
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 482
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-3",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-C024-A-CX",
+    "name": "PYM-C024-A-CX",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 360,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 360
+      }
+    ],
+    "remarks": "原文：50台以上即可享受此价格"
+  },
+  {
+    "id": "prod-mach-4",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-C2201-A-CX",
+    "name": "PYM-C2201-A-CX",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 350,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 350
+      }
+    ],
+    "remarks": "原文：50台以上即可享受此价格"
+  },
+  {
+    "id": "prod-mach-5",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-A024",
+    "name": "PYM-A024 (直流 500KGS)",
+    "spec": "直流 500KGS",
+    "unit": "台",
+    "basePriceRmb": 460,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 460
+      }
+    ],
+    "remarks": "原文标注\"标准价格\"，未列阶梯"
+  },
+  {
+    "id": "prod-mach-6",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-B024",
+    "name": "PYM-B024 (直流 1000KGS)",
+    "spec": "直流 1000KGS",
+    "unit": "台",
+    "basePriceRmb": 628,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 628
+      }
+    ],
+    "remarks": "含变压器含5AH蓄电池（非裸机价）"
+  },
+  {
+    "id": "prod-mach-7",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-H2206",
+    "name": "PYM-H2206 (交流220V 2000KGS)",
+    "spec": "交流220V 2000KGS",
+    "unit": "台",
+    "basePriceRmb": 578,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 578
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 558
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 538
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 520
+      }
+    ],
+    "remarks": "原文仅4档"
+  },
+  {
+    "id": "prod-mach-8",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-H220D",
+    "name": "PYM-H220D (交流220V 2000KGS)",
+    "spec": "交流220V 2000KGS",
+    "unit": "台",
+    "basePriceRmb": 519,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 519
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 499
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 489
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 479
+      }
+    ],
+    "remarks": "原文仅4档"
+  },
+  {
+    "id": "prod-mach-9",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-H1106",
+    "name": "PYM-H1106 (交流110V 1800KGS)",
+    "spec": "交流110V 1800KGS",
+    "unit": "台",
+    "basePriceRmb": 589,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 589
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 569
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 549
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 529
+      }
+    ],
+    "remarks": "原文仅4档"
+  },
+  {
+    "id": "prod-mach-10",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-H110D",
+    "name": "PYM-H110D (交流220V 2000KGS)",
+    "spec": "交流220V 2000KGS",
+    "unit": "台",
+    "basePriceRmb": 519,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 519
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 509
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 479
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 459
+      }
+    ],
+    "remarks": "原文仅4档；规格标注存疑（见反审核R4/R5）"
+  },
+  {
+    "id": "prod-mach-11",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-H2207",
+    "name": "PYM-H2207 (三相220V 变频)",
+    "spec": "三相220V 变频",
+    "unit": "台",
+    "basePriceRmb": 609,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 609
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 589
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 569
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 549
+      }
+    ],
+    "remarks": "原文仅4档"
+  },
+  {
+    "id": "prod-mach-12",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-D2204",
+    "name": "PYM-D2204 (交流 220V 3000KGS)",
+    "spec": "交流 220V 3000KGS",
+    "unit": "台",
+    "basePriceRmb": 1800,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 1800
+      }
+    ],
+    "remarks": "单一价，无阶梯"
+  },
+  {
+    "id": "prod-mach-13",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-X2208",
+    "name": "PYM-X2208 (交流 220V)",
+    "spec": "交流 220V",
+    "unit": "台",
+    "basePriceRmb": 300,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 300
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 280
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 260
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 240
+      }
+    ],
+    "remarks": "原文仅4档"
+  },
+  {
+    "id": "prod-mach-14",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-K2208",
+    "name": "PYM-K2208 (交流 220V)",
+    "spec": "交流 220V",
+    "unit": "台",
+    "basePriceRmb": 454,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 454
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 424
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 404
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 384
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 364
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 354
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-15",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-Z012",
+    "name": "PYM-Z012 (直流12V)",
+    "spec": "直流12V",
+    "unit": "台",
+    "basePriceRmb": 260,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 260
+      }
+    ],
+    "remarks": "单一价，无阶梯"
+  },
+  {
+    "id": "prod-mach-16",
+    "type": "MACHINE",
+    "category": "整机-自产PYM系列",
+    "model": "PYM-N2208",
+    "name": "PYM-N2208 (交流 220V)",
+    "spec": "交流 220V",
+    "unit": "台",
+    "basePriceRmb": 326,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 326
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 306
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 286
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 276
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 266
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-17",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C01",
+    "name": "PKM-C01",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 619,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 619
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 589
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 559
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 539
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 519
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 499
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-18",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C01-L",
+    "name": "PKM-C01-L (黑灰同价)",
+    "spec": "黑灰同价",
+    "unit": "台",
+    "basePriceRmb": 500,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 500
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 480
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 470
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 460
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 450
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 440
+      }
+    ],
+    "remarks": "原文型号后有多余字符\"9\""
+  },
+  {
+    "id": "prod-mach-19",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C022",
+    "name": "PKM-C022 (300MM行程)",
+    "spec": "300MM行程",
+    "unit": "台",
+    "basePriceRmb": 786,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 786
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 756
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 723
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 706
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 686
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 676
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-20",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C025",
+    "name": "PKM-C025 (340MM行程)",
+    "spec": "340MM行程",
+    "unit": "台",
+    "basePriceRmb": 812,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 812
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 782
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 752
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 732
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 712
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 702
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-21",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C022-2",
+    "name": "PKM-C022-2 (400MM行程)",
+    "spec": "400MM行程",
+    "unit": "台",
+    "basePriceRmb": 806,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 806
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 776
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 746
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 726
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 706
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 696
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-22",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C025-440",
+    "name": "PKM-C025-440 (440MM行程)",
+    "spec": "440MM行程",
+    "unit": "台",
+    "basePriceRmb": 832,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 832
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 802
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 772
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 752
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 732
+      },
+      {
+        "label": ">1000",
+        "minQty": 1001,
+        "maxQty": 999999,
+        "priceRmb": 722
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-mach-23",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C022-5",
+    "name": "PKM-C022-5 (600MM行程)",
+    "spec": "600MM行程",
+    "unit": "台",
+    "basePriceRmb": 856,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 856
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 826
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 796
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 776
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 756
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-24",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C023",
+    "name": "PKM-C023",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 867,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 867
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 837
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 817
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 797
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 777
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-25",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C026-300",
+    "name": "PKM-C026-300",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 847,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 847
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 817
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 787
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 767
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 747
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-26",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C026-400",
+    "name": "PKM-C026-400",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 897,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 897
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 877
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 837
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 798
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 787
+      }
+    ],
+    "remarks": "原文仅5档；阶梯降幅异常（见反审核R8）"
+  },
+  {
+    "id": "prod-mach-27",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-B01-24V-PK3161",
+    "name": "PKM-B01-24V-PK3161 (曲臂开门机)",
+    "spec": "曲臂开门机",
+    "unit": "套",
+    "basePriceRmb": 1250,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 1250
+      }
+    ],
+    "remarks": "单一价，无阶梯"
+  },
+  {
+    "id": "prod-mach-28",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C03",
+    "name": "PKM-C03 (自产)",
+    "spec": "自产",
+    "unit": "套",
+    "basePriceRmb": 1168,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 1168
+      }
+    ],
+    "remarks": "原文写作\"自产PKM-C03\"，单一价"
+  },
+  {
+    "id": "prod-mach-29",
+    "type": "MACHINE",
+    "category": "整机-自产PKM系列",
+    "model": "PKM-C05",
+    "name": "PKM-C05",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 729,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 729
+      },
+      {
+        "label": "31-100",
+        "minQty": 31,
+        "maxQty": 100,
+        "priceRmb": 689
+      },
+      {
+        "label": "101-300",
+        "minQty": 101,
+        "maxQty": 300,
+        "priceRmb": 659
+      },
+      {
+        "label": "301-500",
+        "minQty": 301,
+        "maxQty": 500,
+        "priceRmb": 639
+      },
+      {
+        "label": "501-1000",
+        "minQty": 501,
+        "maxQty": 1000,
+        "priceRmb": 619
+      }
+    ],
+    "remarks": "原文仅5档，无>1000档"
+  },
+  {
+    "id": "prod-mach-30",
+    "type": "MACHINE",
+    "category": "道闸系列",
+    "model": "KSDZ-E01-12V",
+    "name": "KSDZ-E01-12V",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 650,
+    "tiers": [
+      {
+        "label": "≤30台/标准价",
+        "minQty": 1,
+        "maxQty": 30,
+        "priceRmb": 650
+      }
+    ],
+    "remarks": "单一价，无阶梯"
+  },
+  {
+    "id": "prod-part-1",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "齿条 8MM",
+    "name": "齿条 8MM",
+    "spec": "",
+    "unit": "米",
+    "basePriceRmb": 19,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 19
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-2",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "齿条 10MM",
+    "name": "齿条 10MM",
+    "spec": "原文该行无\"齿条\"前缀，按上下文补",
+    "unit": "米",
+    "basePriceRmb": 24,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 24
+      }
+    ],
+    "remarks": "原文该行无\"齿条\"前缀，按上下文补"
+  },
+  {
+    "id": "prod-part-3",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "齿条 12MM",
+    "name": "齿条 12MM",
+    "spec": "原文该行无\"齿条\"前缀，按上下文补",
+    "unit": "米",
+    "basePriceRmb": 27,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 27
+      }
+    ],
+    "remarks": "原文该行无\"齿条\"前缀，按上下文补"
+  },
+  {
+    "id": "prod-part-4",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "GSM控制器 4G",
+    "name": "GSM控制器 4G",
+    "spec": "原文与齿条12MM同行排版",
+    "unit": "个",
+    "basePriceRmb": 335,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 335
+      }
+    ],
+    "remarks": "原文与齿条12MM同行排版"
+  },
+  {
+    "id": "prod-part-5",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "太阳能电池板 20W 加安装支架",
+    "name": "太阳能电池板 20W 加安装支架",
+    "spec": "",
+    "unit": "套",
+    "basePriceRmb": 100,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 100
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-6",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "24V/30W 太阳能板总成",
+    "name": "24V/30W 太阳能板总成",
+    "spec": "",
+    "unit": "套",
+    "basePriceRmb": 130,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 130
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-7",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "太阳能充电控制器",
+    "name": "太阳能充电控制器",
+    "spec": "原文与电磁锁同行排版",
+    "unit": "个",
+    "basePriceRmb": 60,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 60
+      }
+    ],
+    "remarks": "原文与电磁锁同行排版"
+  },
+  {
+    "id": "prod-part-8",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "电磁锁",
+    "name": "电磁锁",
+    "spec": "原文与太阳能充电控制器同行排版",
+    "unit": "个",
+    "basePriceRmb": 60,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 60
+      }
+    ],
+    "remarks": "原文与太阳能充电控制器同行排版"
+  },
+  {
+    "id": "prod-part-9",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "12V 7AH 蓄电池",
+    "name": "12V 7AH 蓄电池",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 50,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 50
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-10",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "Z型支架",
+    "name": "Z型支架",
+    "spec": "原文与12V7AH蓄电池同行排版",
+    "unit": "个",
+    "basePriceRmb": 25,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 25
+      }
+    ],
+    "remarks": "原文与12V7AH蓄电池同行排版"
+  },
+  {
+    "id": "prod-part-11",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "12V 9AH 蓄电池",
+    "name": "12V 9AH 蓄电池",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 78,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 78
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-12",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "HWDS-01",
+    "name": "HWDS-01",
+    "spec": "外购红外；原文与12V9AH蓄电池同行排版",
+    "unit": "个",
+    "basePriceRmb": 29,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 29
+      }
+    ],
+    "remarks": "外购红外；原文与12V9AH蓄电池同行排版"
+  },
+  {
+    "id": "prod-part-13",
+    "type": "PART",
+    "category": "机械外购配件系列",
+    "model": "12V 5AH 蓄电池",
+    "name": "12V 5AH 蓄电池",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 35,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 35
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-14",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "尼龙4眼（公司自产）",
+    "name": "尼龙4眼（公司自产）",
+    "spec": "20根装",
+    "unit": "米",
+    "basePriceRmb": 16.5,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 16.5
+      }
+    ],
+    "remarks": "20根装"
+  },
+  {
+    "id": "prod-part-15",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "尼龙4眼（公司自产）",
+    "name": "尼龙4眼（公司自产）",
+    "spec": "4根装（同品不同包装，价差见反审核R15）",
+    "unit": "米",
+    "basePriceRmb": 17,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 17
+      }
+    ],
+    "remarks": "4根装（同品不同包装，价差见反审核R15）"
+  },
+  {
+    "id": "prod-part-16",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "尼龙2眼 330MM长（公司自产）",
+    "name": "尼龙2眼 330MM长（公司自产）",
+    "spec": "",
+    "unit": "根",
+    "basePriceRmb": 10,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 10
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-17",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "尼龙6眼（公司自产）",
+    "name": "尼龙6眼（公司自产）",
+    "spec": "4根装",
+    "unit": "米",
+    "basePriceRmb": 23.5,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 23.5
+      }
+    ],
+    "remarks": "4根装"
+  },
+  {
+    "id": "prod-part-18",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "JD-02-FD",
+    "name": "JD-02-FD",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 24,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 24
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-19",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "JD-06",
+    "name": "JD-06",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 26,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 26
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-20",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "JD-08",
+    "name": "JD-08",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 24,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 24
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-21",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "HW-07",
+    "name": "HW-07",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 29,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 29
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-22",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "HW-08",
+    "name": "HW-08",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 39,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 39
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-23",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "TKM-01",
+    "name": "TKM-01",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 90,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 90
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-24",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "EG-20 外壳",
+    "name": "EG-20 外壳",
+    "spec": "原文\"30块一套\"",
+    "unit": "套",
+    "basePriceRmb": 30,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 30
+      }
+    ],
+    "remarks": "原文\"30块一套\""
+  },
+  {
+    "id": "prod-part-25",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "新款大控制器外壳",
+    "name": "新款大控制器外壳",
+    "spec": "原文\"55块一套\"",
+    "unit": "套",
+    "basePriceRmb": 55,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 55
+      }
+    ],
+    "remarks": "原文\"55块一套\""
+  },
+  {
+    "id": "prod-part-26",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ST-01",
+    "name": "ST-01",
+    "spec": "原文 ST-01/02/03：33/35/37RMB 合并一行",
+    "unit": "个",
+    "basePriceRmb": 33,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 33
+      }
+    ],
+    "remarks": "原文 ST-01/02/03：33/35/37RMB 合并一行"
+  },
+  {
+    "id": "prod-part-27",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ST-02",
+    "name": "ST-02",
+    "spec": "原文 ST-01/02/03：33/35/37RMB 合并一行",
+    "unit": "个",
+    "basePriceRmb": 35,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 35
+      }
+    ],
+    "remarks": "原文 ST-01/02/03：33/35/37RMB 合并一行"
+  },
+  {
+    "id": "prod-part-28",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ST-03",
+    "name": "ST-03",
+    "spec": "原文 ST-01/02/03：33/35/37RMB 合并一行",
+    "unit": "个",
+    "basePriceRmb": 37,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 37
+      }
+    ],
+    "remarks": "原文 ST-01/02/03：33/35/37RMB 合并一行"
+  },
+  {
+    "id": "prod-part-29",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "WIFI控制器 SGC-01（不含电源、不含门磁）",
+    "name": "WIFI控制器 SGC-01（不含电源、不含门磁）",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 45,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 45
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-30",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "WIFI控制器整套 SGC-01（含电源、门磁）",
+    "name": "WIFI控制器整套 SGC-01（含电源、门磁）",
+    "spec": "",
+    "unit": "套",
+    "basePriceRmb": 60,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 60
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-31",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "SGC-03",
+    "name": "SGC-03",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 42,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 42
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-32",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "新网关主机 XH-WLAN001",
+    "name": "新网关主机 XH-WLAN001",
+    "spec": "",
+    "unit": "台",
+    "basePriceRmb": 95,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 95
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-33",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "SM05W",
+    "name": "SM05W",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 38,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 38
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-34",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "JS-092-A2L + CZ-BT（1配1）",
+    "name": "JS-092-A2L + CZ-BT（1配1）",
+    "spec": "",
+    "unit": "套",
+    "basePriceRmb": 42,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 42
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-35",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "SXT-GW-216S-P",
+    "name": "SXT-GW-216S-P",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 220,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 220
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-36",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "SXT-GW-216S-P-RF",
+    "name": "SXT-GW-216S-P-RF",
+    "spec": "原文型号前有多余\".\"",
+    "unit": "个",
+    "basePriceRmb": 280,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 280
+      }
+    ],
+    "remarks": "原文型号前有多余\".\""
+  },
+  {
+    "id": "prod-part-37",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "EZY OPEN 整套（1主机+1接收器+1卡片）",
+    "name": "EZY OPEN 整套（1主机+1接收器+1卡片）",
+    "spec": "",
+    "unit": "套",
+    "basePriceRmb": 100,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 100
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-38",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "卡片（单卖）",
+    "name": "卡片（单卖）",
+    "spec": "原文\"1个/20RMB\"",
+    "unit": "个",
+    "basePriceRmb": 20,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 20
+      }
+    ],
+    "remarks": "原文\"1个/20RMB\""
+  },
+  {
+    "id": "prod-part-39",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "DS-02 系列",
+    "name": "DS-02 系列",
+    "spec": "系列价，未按型号细分",
+    "unit": "套",
+    "basePriceRmb": 135,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 135
+      }
+    ],
+    "remarks": "系列价，未按型号细分"
+  },
+  {
+    "id": "prod-part-40",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "SSMT",
+    "name": "SSMT",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 160,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 160
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-41",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "PYM-HL-MD",
+    "name": "PYM-HL-MD",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 21,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 21
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-42",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "PYM-HL-DB",
+    "name": "PYM-HL-DB",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 21,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 21
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-43",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "PYM-HL-LXZJ",
+    "name": "PYM-HL-LXZJ",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 13,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 13
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-44",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "PYM-HL-GDL-R8",
+    "name": "PYM-HL-GDL-R8",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 38,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 38
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-45",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "UXGD-R8*1000",
+    "name": "UXGD-R8*1000",
+    "spec": "",
+    "unit": "根",
+    "basePriceRmb": 19,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 19
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-46",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "UXGD-R10*1000",
+    "name": "UXGD-R10*1000",
+    "spec": "",
+    "unit": "根",
+    "basePriceRmb": 22,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 22
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-47",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "GDL-R8*88*22",
+    "name": "GDL-R8*88*22",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 27,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 27
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-48",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "GDL-R10*88*26",
+    "name": "GDL-R10*88*26",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 39,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 39
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-49",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "MT-WXL",
+    "name": "MT-WXL",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 40,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 40
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-50",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "PYM-GD-R10-90",
+    "name": "PYM-GD-R10-90",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 35,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 35
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-51",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ZDM-B-1.3-1.6M",
+    "name": "ZDM-B-1.3-1.6M",
+    "spec": "后装；原文写作\"1。3-1。6M\"（全角句号）",
+    "unit": "套",
+    "basePriceRmb": 500,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 500
+      }
+    ],
+    "remarks": "后装；原文写作\"1。3-1。6M\"（全角句号）"
+  },
+  {
+    "id": "prod-part-52",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ZDM-B-1.3-1.6M",
+    "name": "ZDM-B-1.3-1.6M",
+    "spec": "预装；原文该行无型号，承上一行",
+    "unit": "套",
+    "basePriceRmb": 850,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 850
+      }
+    ],
+    "remarks": "预装；原文该行无型号，承上一行"
+  },
+  {
+    "id": "prod-part-53",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ZDM-B-1-1.3M",
+    "name": "ZDM-B-1-1.3M",
+    "spec": "后装；原文写作\"1。3M\"（全角句号）",
+    "unit": "套",
+    "basePriceRmb": 450,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 450
+      }
+    ],
+    "remarks": "后装；原文写作\"1。3M\"（全角句号）"
+  },
+  {
+    "id": "prod-part-54",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "ZDM-B-1-1.3M",
+    "name": "ZDM-B-1-1.3M",
+    "spec": "预装；原文该行无型号，承上一行",
+    "unit": "套",
+    "basePriceRmb": 800,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 800
+      }
+    ],
+    "remarks": "预装；原文该行无型号，承上一行"
+  },
+  {
+    "id": "prod-part-55",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "CKM-CL",
+    "name": "CKM-CL",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 27,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 27
+      }
+    ],
+    "remarks": ""
+  },
+  {
+    "id": "prod-part-56",
+    "type": "PART",
+    "category": "机械自产配件系列",
+    "model": "JS-DG-02",
+    "name": "JS-DG-02",
+    "spec": "",
+    "unit": "个",
+    "basePriceRmb": 290,
+    "tiers": [
+      {
+        "label": "统一单价",
+        "minQty": 1,
+        "maxQty": 999999,
+        "priceRmb": 290
+      }
+    ],
+    "remarks": ""
+  }
+]
