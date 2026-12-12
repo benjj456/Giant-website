@@ -1,0 +1,2026 @@
+[
+  {
+    "id": "cust-ben-YXL001",
+    "code": "YXL001",
+    "name": "Clinton Evans",
+    "company": "nocompany",
+    "country": "巴哈马",
+    "tier": "WON",
+    "phone": "",
+    "email": "clintonevans303@gmail.com",
+    "productNeeds": "3套地感棒，测样",
+    "estimatedAmount": 144,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】巴哈马\n【客户编号】YXL001\n【成交原因】竞争对手没有合适的产品满足客户\n【业务备注】客户本身准备准备采购买5套，后面只要三套测样。货物运输到浙江先锋，她另一个供应商。",
+    "logs": [
+      {
+        "id": "log-ben-1",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：3套地感棒，测样，成交金额：144USD。成交原因：竞争对手没有合适的产品满足客户 备注：客户本身准备准备采购买5套，后面只要三套测样。货物运输到浙江先锋，她另一个供应商。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL002",
+    "code": "YXL002",
+    "name": "Ryan MOTEERAM",
+    "company": "Optimum Supplies",
+    "country": "圭亚那",
+    "tier": "WON",
+    "phone": "",
+    "email": "gmoteeram@gmail.com",
+    "productNeeds": "一套B024",
+    "estimatedAmount": 207,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】圭亚那\n【客户编号】YXL002\n【成交原因】给客户打电话进行沟通\n【业务备注】客户付款很墨迹，打电话催",
+    "logs": [
+      {
+        "id": "log-ben-2",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：一套B024，成交金额：207USD。成交原因：给客户打电话进行沟通 备注：客户付款很墨迹，打电话催"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL003",
+    "code": "YXL003",
+    "name": "Lyndon Arc",
+    "company": "Lyndon Arc",
+    "country": "巴巴多斯",
+    "tier": "WON",
+    "phone": "",
+    "email": "archerlyndon@gmail.com",
+    "productNeeds": "1套C01L+所有配件",
+    "estimatedAmount": 217,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】巴巴多斯\n【客户编号】YXL003\n【成交原因】客户需求点很明确。\n【业务备注】客户付款很积极，做完链接直接付款",
+    "logs": [
+      {
+        "id": "log-ben-3",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：1套C01L+所有配件，成交金额：217USD。成交原因：客户需求点很明确。 备注：客户付款很积极，做完链接直接付款"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL004",
+    "code": "YXL004",
+    "name": "wilson mwangi",
+    "company": "(startup)",
+    "country": "肯尼亚",
+    "tier": "WON",
+    "phone": "254720171501",
+    "email": "Wilsonmwangih @gmail.com",
+    "productNeeds": "2套B024",
+    "estimatedAmount": 335,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】肯尼亚\n【客户编号】YXL004\n【成交原因】客户需求点很明确。\n【业务备注】客户测样，给客户发的是老款（没有带变压器），给客户提醒要自己买变压器",
+    "logs": [
+      {
+        "id": "log-ben-4",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：2套B024，成交金额：335USD。成交原因：客户需求点很明确。 备注：客户测样，给客户发的是老款（没有带变压器），给客户提醒要自己买变压器"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL005",
+    "code": "YXL005",
+    "name": "Joanna",
+    "company": "Joanna (个人/待补)",
+    "country": "中国",
+    "tier": "WON",
+    "phone": "18666086301",
+    "email": "",
+    "productNeeds": "2套C01",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】中国\n【客户编号】YXL005\n【业务备注】will转来的客户，收款alipay",
+    "logs": [
+      {
+        "id": "log-ben-5",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：2套C01。 备注：will转来的客户，收款alipay"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL006",
+    "code": "YXL006",
+    "name": "israel bondoc",
+    "company": "pnp",
+    "country": "菲律宾",
+    "tier": "WON",
+    "phone": "639175321223",
+    "email": "acetek2024@gmail.com",
+    "productNeeds": "N2208+平移门体配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】菲律宾\n【客户编号】YXL006\n【成交原因】配套齐全\n【业务备注】新安装的门体，买一套回去使用",
+    "logs": [
+      {
+        "id": "log-ben-6",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：N2208+平移门体配件。成交原因：配套齐全 备注：新安装的门体，买一套回去使用"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL007",
+    "code": "YXL007",
+    "name": "Ben Anderson",
+    "company": "Ben Anderson",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "+61 419842986",
+    "email": "kibbyando@gmail.com",
+    "productNeeds": "EGA-18A",
+    "estimatedAmount": 30,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL007\n【成交原因】客户说想要X-house的控制板，应该是在当地市场买过我们的门机\n【业务备注】少算了偏远费，后面客户补了",
+    "logs": [
+      {
+        "id": "log-ben-7",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：EGA-18A，成交金额：30USD。成交原因：客户说想要X-house的控制板，应该是在当地市场买过我们的门机 备注：少算了偏远费，后面客户补了"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL008",
+    "code": "YXL008",
+    "name": "George George",
+    "company": "A. TAKOUSHIS & SONS LTD",
+    "country": "塞浦路斯",
+    "tier": "WON",
+    "phone": "(+357) 0035799913613",
+    "email": "giorgio.tak@hotmail.com",
+    "productNeeds": "EGB-10",
+    "estimatedAmount": 50,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】塞浦路斯\n【客户编号】YXL008\n【成交原因】客户门机的控制板坏了，只需要一个控制板\n【业务备注】10没有了，给客户18。",
+    "logs": [
+      {
+        "id": "log-ben-8",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：EGB-10，成交金额：50USD。成交原因：客户门机的控制板坏了，只需要一个控制板 备注：10没有了，给客户18。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL009",
+    "code": "YXL009",
+    "name": "manoj jethwani",
+    "company": "sony enterprises",
+    "country": "印度",
+    "tier": "WON",
+    "phone": "919977704379",
+    "email": "sony.happyjethwani@gmail.com",
+    "productNeeds": "7台X2208",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】印度\n【客户编号】YXL009\n【业务备注】安装商",
+    "logs": [
+      {
+        "id": "log-ben-9",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：7台X2208。 备注：安装商"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL010",
+    "code": "YXL010",
+    "name": "Gocha Gorgidze",
+    "company": "LLC Boom Group",
+    "country": "格鲁吉亚",
+    "tier": "WON",
+    "phone": "",
+    "email": "gochagor@gmail.com",
+    "productNeeds": "H/C03",
+    "estimatedAmount": 512,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】格鲁吉亚\n【客户编号】YXL010\n【业务备注】客户想要PKM-C08这款220V，但是没有库存",
+    "logs": [
+      {
+        "id": "log-ben-10",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：H/C03，成交金额：512USD。 备注：客户想要PKM-C08这款220V，但是没有库存"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL011",
+    "code": "YXL011",
+    "name": "Grupo Guamán",
+    "company": "Grupo Guamán (个人/待补)",
+    "country": "厄瓜多尔",
+    "tier": "WON",
+    "phone": "593984529595",
+    "email": "llucurr@gmail.com",
+    "productNeeds": "控制板",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】厄瓜多尔\n【客户编号】YXL011\n【业务备注】展会（客户也考虑买B024这款门机，报价108USD）",
+    "logs": [
+      {
+        "id": "log-ben-11",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：控制板。 备注：展会（客户也考虑买B024这款门机，报价108USD）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL012",
+    "code": "YXL012",
+    "name": "Feroz Khalil",
+    "company": "Feroz Khalil (个人/待补)",
+    "country": "斐济",
+    "tier": "WON",
+    "phone": "FerozKhalil",
+    "email": "",
+    "productNeeds": "C01L",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】斐济\n【客户编号】YXL012\n【业务备注】展会",
+    "logs": [
+      {
+        "id": "log-ben-12",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C01L。 备注：展会"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL013",
+    "code": "YXL013",
+    "name": "Kanyin Morayo",
+    "company": "Jute rope and crafts enterprise",
+    "country": "尼日利亚",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "C01L",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】尼日利亚\n【客户编号】YXL013",
+    "logs": [
+      {
+        "id": "log-ben-13",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C01L。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL014",
+    "code": "YXL014",
+    "name": "Ghassan Eid",
+    "company": "Electracom s.a.r.l.",
+    "country": "黎巴嫩",
+    "tier": "WON",
+    "phone": "+961 1489515",
+    "email": "g.eid@electracom-lb.com",
+    "productNeeds": "SSMT",
+    "estimatedAmount": 30,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】黎巴嫩\n【客户编号】YXL014\n【成交原因】单价一套15美金，价格确实便宜\n【业务备注】客户很积极付款，测样之后没有回复",
+    "logs": [
+      {
+        "id": "log-ben-14",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：SSMT，成交金额：30USD。成交原因：单价一套15美金，价格确实便宜 备注：客户很积极付款，测样之后没有回复"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL015",
+    "code": "YXL015",
+    "name": "yanjiusheng zhun",
+    "company": "yanjiusheng zhun",
+    "country": "中国",
+    "tier": "WON",
+    "phone": "Doubledian9908",
+    "email": "",
+    "productNeeds": "PKM-C025",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】中国\n【客户编号】YXL015\n【成交原因】长时间跟客户沟通\n【业务备注】客户要运输到欧洲，电池没办法快递运输",
+    "logs": [
+      {
+        "id": "log-ben-15",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C025。成交原因：长时间跟客户沟通 备注：客户要运输到欧洲，电池没办法快递运输"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL016",
+    "code": "YXL016",
+    "name": "User name",
+    "company": "creative concepts (aero parts australiapty ltd)",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "+61 0400700488",
+    "email": "stevemadaras@bigpond.com",
+    "productNeeds": "PKM-C02/22",
+    "estimatedAmount": 500,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL016\n【业务备注】客户主动起草的信保订单；（自动关门设置有问题）",
+    "logs": [
+      {
+        "id": "log-ben-16",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C02/22，成交金额：500。 备注：客户主动起草的信保订单；（自动关门设置有问题）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL017",
+    "code": "YXL017",
+    "name": "Lengwe Temb",
+    "company": "SCBC Innovation",
+    "country": "赞比亚",
+    "tier": "WON",
+    "phone": "260976833257",
+    "email": "lengwetembo@gmail.com",
+    "productNeeds": "X2208",
+    "estimatedAmount": 90,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】赞比亚\n【客户编号】YXL017\n【业务备注】只要一套自用。",
+    "logs": [
+      {
+        "id": "log-ben-17",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：X2208，成交金额：90。 备注：只要一套自用。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL018",
+    "code": "YXL018",
+    "name": "Jermaine Blake",
+    "company": "Jermaine Blake",
+    "country": "牙买加",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "10个SM12G",
+    "estimatedAmount": 30,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】牙买加\n【客户编号】YXL018\n【业务备注】客户要用跟巨将门机自定义，货代不能寄送电池，帮客户給电池抠出来。",
+    "logs": [
+      {
+        "id": "log-ben-18",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：10个SM12G，成交金额：30。 备注：客户要用跟巨将门机自定义，货代不能寄送电池，帮客户給电池抠出来。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL019",
+    "code": "YXL019",
+    "name": "A.U. SHAY, LTD",
+    "company": "A.U. SHAY, LTD (个人/待补)",
+    "country": "巴勒斯坦",
+    "tier": "WON",
+    "phone": "+970 599 202 673",
+    "email": "",
+    "productNeeds": "2个EGB-18A",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】巴勒斯坦\n【客户编号】YXL019\n【成交原因】跟客户推荐智能控制板的优势\n【业务备注】本身打算买300个控制板，先拿2个测样。后面对A2203感兴趣",
+    "logs": [
+      {
+        "id": "log-ben-19",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：2个EGB-18A。成交原因：跟客户推荐智能控制板的优势 备注：本身打算买300个控制板，先拿2个测样。后面对A2203感兴趣"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL020",
+    "code": "YXL020",
+    "name": "Harry Yung",
+    "company": "Picasso Systems Co. Lgtd.",
+    "country": "柬埔寨",
+    "tier": "WON",
+    "phone": "",
+    "email": "misharryyung@gmail.com",
+    "productNeeds": "3套PKM-C03",
+    "estimatedAmount": 700,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】柬埔寨\n【客户编号】YXL020\n【成交原因】从门机价格里面挤出来点，送客户礼品\n【业务备注】门机报价比较高，客户最后也能接受。一个智能控制，两个普通++智能控制器(一个门机的控制出现不能通电，客户后面自己又买了一次）",
+    "logs": [
+      {
+        "id": "log-ben-20",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：3套PKM-C03，成交金额：700。成交原因：从门机价格里面挤出来点，送客户礼品 备注：门机报价比较高，客户最后也能接受。一个智能控制，两个普通++智能控制器(一个门机的控制出现不能通电，客户后面自己又买了一次）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL021",
+    "code": "YXL021",
+    "name": "Ato Howard",
+    "company": "EcoBot Technologies",
+    "country": "加纳",
+    "tier": "WON",
+    "phone": "HowardAto",
+    "email": "howardato@ecobottech.com",
+    "productNeeds": "B024",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】加纳\n【客户编号】YXL021\n【成交原因】跟客户将后面批量购买，并且退给他样品费用\n【业务备注】客户测样，想要tuya，要备用电池(客户测样失败）",
+    "logs": [
+      {
+        "id": "log-ben-21",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：B024。成交原因：跟客户将后面批量购买，并且退给他样品费用 备注：客户测样，想要tuya，要备用电池(客户测样失败）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL022",
+    "code": "YXL022",
+    "name": "Maia Lomineishvili",
+    "company": "Maia Lomineishvili",
+    "country": "格鲁吉亚",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "N2208+平移门体配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】格鲁吉亚\n【客户编号】YXL022\n【业务备注】使用另一个账户公司号买的产品",
+    "logs": [
+      {
+        "id": "log-ben-22",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：N2208+平移门体配件。 备注：使用另一个账户公司号买的产品"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL023",
+    "code": "YXL023",
+    "name": "Ahmed Kabiru",
+    "company": "Ahmed Kabiru",
+    "country": "加纳",
+    "tier": "WON",
+    "phone": "+233 24 943 1156",
+    "email": "mokabiruahmed@gmail.com",
+    "productNeeds": "10套N2208",
+    "estimatedAmount": 900,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】加纳\n【客户编号】YXL023\n【成交原因】软膜硬泡\n【业务备注】客户凑够钱就就来买了",
+    "logs": [
+      {
+        "id": "log-ben-23",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：10套N2208，成交金额：900。成交原因：软膜硬泡 备注：客户凑够钱就就来买了"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL024",
+    "code": "YXL024",
+    "name": "Sam Clarke",
+    "company": "www.ccentries.com",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "61423877363",
+    "email": "Sam@ccentries.com",
+    "productNeeds": "测样",
+    "estimatedAmount": 1000,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL024\n【微信号】Clarke Commercial Entries\n【成交原因】产品价格，客户对产品也很感兴趣\n【业务备注】客户很积极的进行测样",
+    "logs": [
+      {
+        "id": "log-ben-24",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：测样，成交金额：1000。成交原因：产品价格，客户对产品也很感兴趣 备注：客户很积极的进行测样"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL025",
+    "code": "YXL025",
+    "name": "蒋小姐",
+    "company": "苏州潮满源国际贸易有限公司",
+    "country": "中国",
+    "tier": "WON",
+    "phone": "13805280906",
+    "email": "",
+    "productNeeds": "PKM-C022",
+    "estimatedAmount": 50000,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】中国\n【客户编号】YXL025\n【微信号】Bovonnie_y\n【成交原因】这款产品是热销品，并且远程售后的功能\n【业务备注】客户要求将配件放在一个箱子里，并且客户要贴标（之后没有100套，没办法做这件事情）",
+    "logs": [
+      {
+        "id": "log-ben-25",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C022，成交金额：50000RMB。成交原因：这款产品是热销品，并且远程售后的功能 备注：客户要求将配件放在一个箱子里，并且客户要贴标（之后没有100套，没办法做这件事情）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL026",
+    "code": "YXL026",
+    "name": "D A",
+    "company": "H Donga",
+    "country": "韩国",
+    "tier": "WON",
+    "phone": "",
+    "email": "khs4495948@gmail.com",
+    "productNeeds": "HW-12",
+    "estimatedAmount": 250,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】韩国\n【客户编号】YXL026\n【成交原因】产品TOF技术，吸引客户\n【业务备注】客户自己起草的信报，当时红外有问题，跟客户解释升级，客户一直催发货。后面有询问50套的价格",
+    "logs": [
+      {
+        "id": "log-ben-26",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：HW-12，成交金额：250。成交原因：产品TOF技术，吸引客户 备注：客户自己起草的信报，当时红外有问题，跟客户解释升级，客户一直催发货。后面有询问50套的价格"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL027",
+    "code": "YXL027",
+    "name": "Bhavik Bhatia",
+    "company": "Bhatia Radio House",
+    "country": "肯尼亚",
+    "tier": "WON",
+    "phone": "0734249862",
+    "email": "",
+    "productNeeds": "C01L",
+    "estimatedAmount": 80,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】肯尼亚\n【客户编号】YXL027\n【业务备注】客户是代购",
+    "logs": [
+      {
+        "id": "log-ben-27",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C01L，成交金额：80。 备注：客户是代购"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL028",
+    "code": "YXL028",
+    "name": "rachel",
+    "company": "佛山市卓悦明汇建材有限公司",
+    "country": "中国",
+    "tier": "WON",
+    "phone": "13106592574",
+    "email": "",
+    "productNeeds": "H1106",
+    "estimatedAmount": 925,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】中国\n【客户编号】YXL028\n【微信号】rachel13106592574\n【成交原因】了解它的公司业务之后，向客户营销，几十推荐\n【业务备注】客户是ZBL-047的货代，做门体业务",
+    "logs": [
+      {
+        "id": "log-ben-28",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：H1106，成交金额：925RMB。成交原因：了解它的公司业务之后，向客户营销，几十推荐 备注：客户是ZBL-047的货代，做门体业务"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL029",
+    "code": "YXL029",
+    "name": "rajindernath dihal",
+    "company": "greater New York",
+    "country": "美国",
+    "tier": "WON",
+    "phone": "+597 860-8360",
+    "email": "",
+    "productNeeds": "10套B024",
+    "estimatedAmount": 2000,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】美国\n【客户编号】YXL029\n【业务备注】客户一直拖延付款，每天给她打招呼。后面直接付款",
+    "logs": [
+      {
+        "id": "log-ben-29",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：10套B024，成交金额：2000。 备注：客户一直拖延付款，每天给她打招呼。后面直接付款"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL030",
+    "code": "YXL030",
+    "name": "Cooltelecommiunication Bienvenu",
+    "company": "Cooltelecommiunication Bienvenu",
+    "country": "多哥",
+    "tier": "WON",
+    "phone": "22899943000",
+    "email": "cooltelecomunication@gmail.com",
+    "productNeeds": "PYM+PKM",
+    "estimatedAmount": 3500,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】多哥\n【客户编号】YXL030\n【成交原因】本来要送客户配件。后面不断激活客户。\n【业务备注】客户想支付宝，没办法要手续费，给客户降价。（客户每次付款有额度，每次付1000左右）",
+    "logs": [
+      {
+        "id": "log-ben-30",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PYM+PKM，成交金额：3500。成交原因：本来要送客户配件。后面不断激活客户。 备注：客户想支付宝，没办法要手续费，给客户降价。（客户每次付款有额度，每次付1000左右）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL031",
+    "code": "YXL031",
+    "name": "Benjamin Bordeos Jr.",
+    "company": "Bordeos Heavy Equipment Parts Center",
+    "country": "菲律宾",
+    "tier": "WON",
+    "phone": "",
+    "email": "jvprohdz@gmail.com",
+    "productNeeds": "PYM-C01L+ZDMT",
+    "estimatedAmount": 217,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】菲律宾\n【客户编号】YXL031\n【业务备注】约定好送给客户一个遥控器。",
+    "logs": [
+      {
+        "id": "log-ben-31",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PYM-C01L+ZDMT，成交金额：217。 备注：约定好送给客户一个遥控器。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL032",
+    "code": "YXL032",
+    "name": "Nathan sharma",
+    "company": "kiwi fire care ltd",
+    "country": "新西兰",
+    "tier": "WON",
+    "phone": "",
+    "email": "kiwifirecare@gmail.com",
+    "productNeeds": "2套H220D",
+    "estimatedAmount": 242,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】新西兰\n【客户编号】YXL032\n【成交原因】不仅仅跟客户将参数，也有表明门机的功能(软起，自动关门）\n【业务备注】长期三个月对客户跟进",
+    "logs": [
+      {
+        "id": "log-ben-32",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：2套H220D，成交金额：242。成交原因：不仅仅跟客户将参数，也有表明门机的功能(软起，自动关门） 备注：长期三个月对客户跟进"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL033",
+    "code": "YXL033",
+    "name": "bu rexz",
+    "company": "bu rexz",
+    "country": "菲律宾",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "PKM-C026-300",
+    "estimatedAmount": 174,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】菲律宾\n【客户编号】YXL033\n【成交原因】产品功能展示\n【业务备注】客户相应很快，客户下单之后，想再买一个折叠门体配件。但是运费接受不了",
+    "logs": [
+      {
+        "id": "log-ben-33",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C026-300，成交金额：174。成交原因：产品功能展示 备注：客户相应很快，客户下单之后，想再买一个折叠门体配件。但是运费接受不了"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL034",
+    "code": "YXL034",
+    "name": "ana barrera",
+    "company": "Legacy Events",
+    "country": "美国",
+    "tier": "WON",
+    "phone": "903-363-2698",
+    "email": "",
+    "productNeeds": "PKM-C03",
+    "estimatedAmount": 358,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】美国\n【客户编号】YXL034\n【成交原因】讲产品功能展示\n【业务备注】客户货比三家，付款很墨迹。真的付款的时候，大控制器盒子没有了",
+    "logs": [
+      {
+        "id": "log-ben-34",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C03，成交金额：358。成交原因：讲产品功能展示 备注：客户货比三家，付款很墨迹。真的付款的时候，大控制器盒子没有了"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL035",
+    "code": "YXL035",
+    "name": "Malcolm Aquilina",
+    "company": "L-Intrata Property Management Ltd.",
+    "country": "马耳他",
+    "tier": "WON",
+    "phone": "",
+    "email": "infa@lintrata.com.mt",
+    "productNeeds": "PKM-C026和DG",
+    "estimatedAmount": 218,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】马耳他\n【客户编号】YXL035\n【业务备注】客户给小区买的，客户下本身想卖RFID",
+    "logs": [
+      {
+        "id": "log-ben-35",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C026和DG，成交金额：218。 备注：客户给小区买的，客户下本身想卖RFID"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL036",
+    "code": "YXL036",
+    "name": "Jose Luis Toscano Vazquez",
+    "company": "Jose Luis Toscano Vazquez",
+    "country": "墨西哥",
+    "tier": "WON",
+    "phone": "5213313333197",
+    "email": "jltoscanov@gmail.com",
+    "productNeeds": "ZDMT",
+    "estimatedAmount": 100,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】墨西哥\n【客户编号】YXL036\n【业务备注】客户自己用",
+    "logs": [
+      {
+        "id": "log-ben-36",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：ZDMT，成交金额：100。 备注：客户自己用"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL037",
+    "code": "YXL037",
+    "name": "Oubaid Maudarbux",
+    "company": "Hashnoor Enterprises Co. Ltd.",
+    "country": "毛里求斯",
+    "tier": "WON",
+    "phone": "",
+    "email": "ouzoub777@gmail.com",
+    "productNeeds": "H220D,CT,JD",
+    "estimatedAmount": 124,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】毛里求斯\n【客户编号】YXL037\n【成交原因】几个准找到能满足客户需求的门机\n【业务备注】客户经常上线，两个人聊的很快，就下单了",
+    "logs": [
+      {
+        "id": "log-ben-37",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：H220D,CT,JD，成交金额：124。成交原因：几个准找到能满足客户需求的门机 备注：客户经常上线，两个人聊的很快，就下单了"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL038",
+    "code": "YXL038",
+    "name": "Ramahaleotsitohaina Rova",
+    "company": "Myabo Food",
+    "country": "马达加斯加",
+    "tier": "WON",
+    "phone": "",
+    "email": "rovatia@gmail.com",
+    "productNeeds": "PKM-C026",
+    "estimatedAmount": 176,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】马达加斯加\n【客户编号】YXL038\n【成交原因】找到能适配客户需求的门机\n【业务备注】客户给学校安装的，并且需要设置定时功能。",
+    "logs": [
+      {
+        "id": "log-ben-38",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C026，成交金额：176。成交原因：找到能适配客户需求的门机 备注：客户给学校安装的，并且需要设置定时功能。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL039",
+    "code": "YXL039",
+    "name": "Tom",
+    "company": "Safehome Gates and Fences Pty, Ltd",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "+61 415 080 862",
+    "email": "Sales@safehomeau.com.au",
+    "productNeeds": "B024,门体配件",
+    "estimatedAmount": 2615,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL039\n【微信号】https://safehomeau.com.au/\n【成交原因】长期跟客户沟通\n【业务备注】跟客户掰扯很长时间才下单，货物有电池，货代不能运输",
+    "logs": [
+      {
+        "id": "log-ben-39",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：B024,门体配件，成交金额：2615。成交原因：长期跟客户沟通 备注：跟客户掰扯很长时间才下单，货物有电池，货代不能运输"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL040",
+    "code": "YXL040",
+    "name": "Shegun Aboaba",
+    "company": "Mandate Agency",
+    "country": "南非",
+    "tier": "WON",
+    "phone": "27714710518",
+    "email": "shegun@mandate.agency.",
+    "productNeeds": "C026/C022-2",
+    "estimatedAmount": 423,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】南非\n【客户编号】YXL040\n【微信号】https://www.accesscontrol.lifestyle\n【成交原因】给客户推荐我们自己的app进行尝试\n【业务备注】客户想要我们兼容它们的app，但是后面想到外接控制器",
+    "logs": [
+      {
+        "id": "log-ben-40",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C026/C022-2，成交金额：423。成交原因：给客户推荐我们自己的app进行尝试 备注：客户想要我们兼容它们的app，但是后面想到外接控制器"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL041",
+    "code": "YXL041",
+    "name": "ST CORPORATION",
+    "company": "ST CORPORATION",
+    "country": "关岛",
+    "tier": "WON",
+    "phone": "671-637-7101",
+    "email": "stellachina@aliyun.com",
+    "productNeeds": "EGB-02/EGA-18",
+    "estimatedAmount": 255,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】关岛\n【客户编号】YXL041\n【成交原因】耐心跟客户指导\n【业务备注】跟客户沟通控制板，跟员工进行邮件联系",
+    "logs": [
+      {
+        "id": "log-ben-41",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：EGB-02/EGA-18，成交金额：255。成交原因：耐心跟客户指导 备注：跟客户沟通控制板，跟员工进行邮件联系"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL042",
+    "code": "YXL042",
+    "name": "Charlie Smith",
+    "company": "Odd Job Otto",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "61451729330",
+    "email": "oddjobotto@gmail.com",
+    "productNeeds": "PKM-C01L",
+    "estimatedAmount": 181,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL042\n【成交原因】走的顺鑫，不能寄送蓄电池，，帮客户拿出来，下次海运的时候寄送给他\n【业务备注】客户很爽快，主要是WhatsApp上聊天的。后面给客户报价10套的海运，客户也感兴趣。但是收到货就没有收到回复",
+    "logs": [
+      {
+        "id": "log-ben-42",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C01L，成交金额：181。成交原因：走的顺鑫，不能寄送蓄电池，，帮客户拿出来，下次海运的时候寄送给他 备注：客户很爽快，主要是WhatsApp上聊天的。后面给客户报价10套的海运，客户也感兴趣。但是收到货就没有收到回复"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL043",
+    "code": "YXL043",
+    "name": "Pardon Madusise",
+    "company": "Highness Cash and Carry",
+    "country": "津巴布韦",
+    "tier": "WON",
+    "phone": "263778209906",
+    "email": "",
+    "productNeeds": "3套N2208",
+    "estimatedAmount": 270,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】津巴布韦\n【客户编号】YXL043\n【成交原因】长时间的跟，客户最后愿意买三套测样\n【业务备注】客户在WhatsApp上发有营销照片和营销视频",
+    "logs": [
+      {
+        "id": "log-ben-43",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：3套N2208，成交金额：270。成交原因：长时间的跟，客户最后愿意买三套测样 备注：客户在WhatsApp上发有营销照片和营销视频"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL044",
+    "code": "YXL044",
+    "name": "Dani ILie",
+    "company": "Dani ILie",
+    "country": "罗马尼亚",
+    "tier": "WON",
+    "phone": "40741842691",
+    "email": "iliedanimirela@gmail.com",
+    "productNeeds": "3套H220D",
+    "estimatedAmount": 333,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】罗马尼亚\n【客户编号】YXL044\n【成交原因】代购，客户长时间不清关\n【业务备注】本身铁路，后面走不了，空运客户补贴75美金运费。客户不怎么看阿里巴巴",
+    "logs": [
+      {
+        "id": "log-ben-44",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：3套H220D，成交金额：333。成交原因：代购，客户长时间不清关 备注：本身铁路，后面走不了，空运客户补贴75美金运费。客户不怎么看阿里巴巴"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL045",
+    "code": "YXL045",
+    "name": "Francis Warui",
+    "company": "Bio-Solis Green Energy",
+    "country": "肯尼亚",
+    "tier": "WON",
+    "phone": "254700110661",
+    "email": "",
+    "productNeeds": "B024一套",
+    "estimatedAmount": 151,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】肯尼亚\n【客户编号】YXL045\n【成交原因】长时间跟客户\n【业务备注】自用，客户安装好门 才买的门机。对PKM-C01L也感兴趣，说下次会购买",
+    "logs": [
+      {
+        "id": "log-ben-45",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：B024一套，成交金额：151。成交原因：长时间跟客户 备注：自用，客户安装好门 才买的门机。对PKM-C01L也感兴趣，说下次会购买"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL046",
+    "code": "YXL046",
+    "name": "joshua kangethe",
+    "company": "joshua kangethe",
+    "country": "美国",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "3套C026",
+    "estimatedAmount": 651,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】美国\n【客户编号】YXL046\n【业务备注】客户付款比较积极，货代那边集齐货物之后才让发货",
+    "logs": [
+      {
+        "id": "log-ben-46",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：3套C026，成交金额：651。 备注：客户付款比较积极，货代那边集齐货物之后才让发货"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL047",
+    "code": "YXL047",
+    "name": "Ferdinand TienzoII",
+    "company": "Ferdinand Tienzo",
+    "country": "菲律宾",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "1套C026",
+    "estimatedAmount": 142,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】菲律宾\n【客户编号】YXL047\n【业务备注】客户用于折叠门",
+    "logs": [
+      {
+        "id": "log-ben-47",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：1套C026，成交金额：142。 备注：客户用于折叠门"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL048",
+    "code": "YXL048",
+    "name": "Miguel Salazar",
+    "company": "Miguel Salazar",
+    "country": "西班牙",
+    "tier": "WON",
+    "phone": "584140393346",
+    "email": "",
+    "productNeeds": "1套G2208",
+    "estimatedAmount": 60,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】西班牙\n【客户编号】YXL048",
+    "logs": [
+      {
+        "id": "log-ben-48",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：1套G2208，成交金额：60。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL049",
+    "code": "YXL049",
+    "name": "Caolan Rice",
+    "company": "Caolan Rice",
+    "country": "英国",
+    "tier": "WON",
+    "phone": "(+44) 0795002363",
+    "email": "Crice6564@hotmail.com",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": 176,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】英国\n【客户编号】YXL049\n【业务备注】客户回复比较及时",
+    "logs": [
+      {
+        "id": "log-ben-49",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件，成交金额：176。 备注：客户回复比较及时"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL050",
+    "code": "YXL050",
+    "name": "Francis Ramos",
+    "company": "EFG AUTOWORX CAR PAINT SERVICES",
+    "country": "菲律宾",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "一套C026",
+    "estimatedAmount": 190,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】菲律宾\n【客户编号】YXL050",
+    "logs": [
+      {
+        "id": "log-ben-50",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：一套C026，成交金额：190。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL051",
+    "code": "YXL051",
+    "name": "christopher grondin",
+    "company": "christopher grondin",
+    "country": "留尼汪",
+    "tier": "WON",
+    "phone": "262693647165",
+    "email": "christopher440.g@gmail.com",
+    "productNeeds": "一台C026",
+    "estimatedAmount": 240,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】留尼汪\n【客户编号】YXL051\n【业务备注】客户对无线键盘的刷卡感兴趣",
+    "logs": [
+      {
+        "id": "log-ben-51",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：一台C026，成交金额：240。 备注：客户对无线键盘的刷卡感兴趣"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL052",
+    "code": "YXL052",
+    "name": "Sara Muanzenze",
+    "company": "Sara Muanzenze",
+    "country": "安哥拉",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "G2208",
+    "estimatedAmount": 102,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】安哥拉\n【客户编号】YXL052\n【成交原因】客户付款很墨迹，等一个星期，一直已读不回\n【业务备注】客户刚开始没货代，后面直接找了一个货代。",
+    "logs": [
+      {
+        "id": "log-ben-52",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：G2208，成交金额：102。成交原因：客户付款很墨迹，等一个星期，一直已读不回 备注：客户刚开始没货代，后面直接找了一个货代。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL053",
+    "code": "YXL053",
+    "name": "Paul Gicho",
+    "company": "Paul Gicho",
+    "country": "肯尼亚",
+    "tier": "WON",
+    "phone": "SpinTechKE",
+    "email": "",
+    "productNeeds": "5套B024",
+    "estimatedAmount": 5290,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】肯尼亚\n【客户编号】YXL053\n【成交原因】客户找货代对公打款rmb\n【业务备注】客户数量太少，报关费用太高了（注重功率和速度）",
+    "logs": [
+      {
+        "id": "log-ben-53",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：5套B024，成交金额：5290rmb。成交原因：客户找货代对公打款rmb 备注：客户数量太少，报关费用太高了（注重功率和速度）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL054",
+    "code": "YXL054",
+    "name": "Andi Eble",
+    "company": "Andi Eble",
+    "country": "瑞士",
+    "tier": "WON",
+    "phone": "+41 796538386",
+    "email": "",
+    "productNeeds": "1套PKM-C025",
+    "estimatedAmount": 217,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】瑞士\n【客户编号】YXL054\n【微信号】41764888386\n【成交原因】客户比较好说话，客户注重多种供电方式\n【业务备注】当天询盘，当天下单",
+    "logs": [
+      {
+        "id": "log-ben-54",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：1套PKM-C025，成交金额：217USD。成交原因：客户比较好说话，客户注重多种供电方式 备注：当天询盘，当天下单"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL055",
+    "code": "YXL055",
+    "name": "Vojin Vukovic",
+    "company": "Vojin Vukovic",
+    "country": "美国",
+    "tier": "WON",
+    "phone": "17736771999",
+    "email": "chikavojin@yahoo.com",
+    "productNeeds": "B05",
+    "estimatedAmount": 244,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】美国\n【客户编号】YXL055\n【成交原因】2-3天跟进一下客户\n【业务备注】还想买一套平移门机套件送往塞尔维亚",
+    "logs": [
+      {
+        "id": "log-ben-55",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：B05，成交金额：244。成交原因：2-3天跟进一下客户 备注：还想买一套平移门机套件送往塞尔维亚"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL056",
+    "code": "YXL056",
+    "name": "akanit chairat",
+    "company": "akanit chairat",
+    "country": "泰国",
+    "tier": "WON",
+    "phone": "0813704917",
+    "email": "akanit339@gmail.com",
+    "productNeeds": "10个HW-12",
+    "estimatedAmount": 200,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】泰国\n【客户编号】YXL056\n【成交原因】2-3天跟进一下客户，当地一套大概45美金左右，我们空运又快又便宜\n【业务备注】客户没有公司，两个人一起安装",
+    "logs": [
+      {
+        "id": "log-ben-56",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：10个HW-12，成交金额：200。成交原因：2-3天跟进一下客户，当地一套大概45美金左右，我们空运又快又便宜 备注：客户没有公司，两个人一起安装"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL057",
+    "code": "YXL057",
+    "name": "Marcos Morales",
+    "company": "Marcos Morales",
+    "country": "哥斯达黎加",
+    "tier": "WON",
+    "phone": "",
+    "email": "moralesmarcos1@gmail.com",
+    "productNeeds": "PKM-C022",
+    "estimatedAmount": 184,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】哥斯达黎加\n【客户编号】YXL057\n【业务备注】客户没货代，让朋友付款，用朋友的货代",
+    "logs": [
+      {
+        "id": "log-ben-57",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C022，成交金额：184。 备注：客户没货代，让朋友付款，用朋友的货代"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL058",
+    "code": "YXL058",
+    "name": "Abdalazez Mohamed",
+    "company": "Abdalazez Mohamed",
+    "country": "科特威",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "2套K2202",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】科特威\n【客户编号】YXL058\n【业务备注】客户测样",
+    "logs": [
+      {
+        "id": "log-ben-58",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：2套K2202。 备注：客户测样"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL059",
+    "code": "YXL059",
+    "name": "Aime Dabah",
+    "company": "Aime Dabah",
+    "country": "科特迪瓦",
+    "tier": "WON",
+    "phone": "225 0759100033",
+    "email": "",
+    "productNeeds": "B024,门体配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】科特迪瓦\n【客户编号】YXL059",
+    "logs": [
+      {
+        "id": "log-ben-59",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：B024,门体配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL060",
+    "code": "YXL060",
+    "name": "Joddyxs Fuentes",
+    "company": "Joddyxs Fuentes",
+    "country": "委内瑞拉",
+    "tier": "WON",
+    "phone": "",
+    "email": "contactolagabana@gmail.com",
+    "productNeeds": "4套N2208",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】委内瑞拉\n【客户编号】YXL060\n【成交原因】耐心给客户提供他想要的信息\n【业务备注】客户比较价格，给客户优惠一些了。",
+    "logs": [
+      {
+        "id": "log-ben-60",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：4套N2208。成交原因：耐心给客户提供他想要的信息 备注：客户比较价格，给客户优惠一些了。"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL061",
+    "code": "YXL061",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL061",
+    "logs": [
+      {
+        "id": "log-ben-61",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL062",
+    "code": "YXL062",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL062",
+    "logs": [
+      {
+        "id": "log-ben-62",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL063",
+    "code": "YXL063",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL063",
+    "logs": [
+      {
+        "id": "log-ben-63",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL064",
+    "code": "YXL064",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL064",
+    "logs": [
+      {
+        "id": "log-ben-64",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL065",
+    "code": "YXL065",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL065",
+    "logs": [
+      {
+        "id": "log-ben-65",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL066",
+    "code": "YXL066",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL066",
+    "logs": [
+      {
+        "id": "log-ben-66",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL067",
+    "code": "YXL067",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL067",
+    "logs": [
+      {
+        "id": "log-ben-67",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL068",
+    "code": "YXL068",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL068",
+    "logs": [
+      {
+        "id": "log-ben-68",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL069",
+    "code": "YXL069",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL069",
+    "logs": [
+      {
+        "id": "log-ben-69",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL070",
+    "code": "YXL070",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL070",
+    "logs": [
+      {
+        "id": "log-ben-70",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL071",
+    "code": "YXL071",
+    "name": "未知企业",
+    "company": "未知企业",
+    "country": "",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配件",
+    "estimatedAmount": "",
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【客户编号】YXL071",
+    "logs": [
+      {
+        "id": "log-ben-71",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：特种门机及配件。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL072",
+    "code": "YXL072",
+    "name": "Andy yang",
+    "company": "Andy yang",
+    "country": "澳大利亚",
+    "tier": "WON",
+    "phone": "",
+    "email": "sbg5k4myjh@privaterelay.appleid.com",
+    "productNeeds": "10套SSMT",
+    "estimatedAmount": 270,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】澳大利亚\n【客户编号】YXL072\n【业务备注】讨价划价，客户不想出运费。我让他从原来的8套增加到10套，给他免运费(客户还要纸质版的说明书，标准包装里面没有）",
+    "logs": [
+      {
+        "id": "log-ben-72",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：10套SSMT，成交金额：270USD。 备注：讨价划价，客户不想出运费。我让他从原来的8套增加到10套，给他免运费(客户还要纸质版的说明书，标准包装里面没有）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL073",
+    "code": "YXL073",
+    "name": "Alwin Chin A Lien",
+    "company": "Alwin Chin A Lien",
+    "country": "索拉库",
+    "tier": "WON",
+    "phone": "",
+    "email": "mhkrt98kvf@privaterelay.appleid.com",
+    "productNeeds": "一套B024",
+    "estimatedAmount": 176,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】索拉库\n【客户编号】YXL073\n【业务备注】客户自用，要太阳能和蓄电池的系统，付款很积极，人也很友好",
+    "logs": [
+      {
+        "id": "log-ben-73",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：一套B024，成交金额：176USD。 备注：客户自用，要太阳能和蓄电池的系统，付款很积极，人也很友好"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL074",
+    "code": "YXL074",
+    "name": "Talgat Kozakhmetov",
+    "company": "Talgat",
+    "country": "哈萨克斯坦",
+    "tier": "WON",
+    "phone": "",
+    "email": "talgat870504@gmail.com",
+    "productNeeds": "H2207",
+    "estimatedAmount": 167,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】哈萨克斯坦\n【客户编号】YXL074",
+    "logs": [
+      {
+        "id": "log-ben-74",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：H2207，成交金额：167USD。 "
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL075",
+    "code": "YXL075",
+    "name": "Ricardo",
+    "company": "Ricardo",
+    "country": "哥伦比亚",
+    "tier": "WON",
+    "phone": "573045458596",
+    "email": "",
+    "productNeeds": "C03-350",
+    "estimatedAmount": 191,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】哥伦比亚\n【客户编号】YXL075\n【业务备注】展会客户，买回去一套进行测样，付款使用的paypal",
+    "logs": [
+      {
+        "id": "log-ben-75",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C03-350，成交金额：191USD。 备注：展会客户，买回去一套进行测样，付款使用的paypal"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL076",
+    "code": "YXL076",
+    "name": "google h",
+    "company": "google h",
+    "country": "阿曼",
+    "tier": "WON",
+    "phone": "",
+    "email": "hasn.gh.94.2016@gmail.com",
+    "productNeeds": "一套PKM-C01",
+    "estimatedAmount": 128,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】阿曼\n【客户编号】YXL076\n【业务备注】一套PKM-C01，客户一直讨价还价。最后送两个遥控器",
+    "logs": [
+      {
+        "id": "log-ben-76",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：一套PKM-C01，成交金额：128USD。 备注：一套PKM-C01，客户一直讨价还价。最后送两个遥控器"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL077",
+    "code": "YXL077",
+    "name": "JOSEMAR CASIMIRO",
+    "company": "JC comercial",
+    "country": "美国",
+    "tier": "WON",
+    "phone": "",
+    "email": "",
+    "productNeeds": "PKM-C03",
+    "estimatedAmount": 181,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】美国\n【客户编号】YXL077\n【业务备注】客户回复比较慢，直接给货代，但是不跟你确认是否要配件（最后做PI，不给客户配件，告诉客户包邮）",
+    "logs": [
+      {
+        "id": "log-ben-77",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：PKM-C03，成交金额：181USD。 备注：客户回复比较慢，直接给货代，但是不跟你确认是否要配件（最后做PI，不给客户配件，告诉客户包邮）"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL078",
+    "code": "YXL078",
+    "name": "Sadriddin Musayev",
+    "company": "Sadriddin Musayev",
+    "country": "乌兹别克斯坦",
+    "tier": "WON",
+    "phone": "",
+    "email": "sadriddinmusayev@gmail.com",
+    "productNeeds": "C022-5",
+    "estimatedAmount": 144,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】乌兹别克斯坦\n【客户编号】YXL078\n【业务备注】客户安装商家，之前有在中国进口，但是客户的别的供应商出了问题",
+    "logs": [
+      {
+        "id": "log-ben-78",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：C022-5，成交金额：144USD。 备注：客户安装商家，之前有在中国进口，但是客户的别的供应商出了问题"
+      }
+    ]
+  },
+  {
+    "id": "cust-ben-YXL079",
+    "code": "YXL079",
+    "name": "Jhon Belandria",
+    "company": "segury Comercial soa",
+    "country": "智利",
+    "tier": "WON",
+    "phone": "+5696726 9968",
+    "email": "jhonbelandria@gmail.com",
+    "productNeeds": "03w,120个 SM29G",
+    "estimatedAmount": 374,
+    "stage": "已成交",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-20",
+    "notes": "【国家/地区】智利\n【客户编号】YXL079\n【业务备注】客户阿里巴巴电汇，手续费扣了36美金。下次客户购买记得注意",
+    "logs": [
+      {
+        "id": "log-ben-79",
+        "date": "2026-11-13 16:30",
+        "content": "【历史成交档案】已购产品：03w,120个 SM29G，成交金额：374USD。 备注：客户阿里巴巴电汇，手续费扣了36美金。下次客户购买记得注意"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-1",
+    "code": "VIP001",
+    "name": "Shegun Aboaba",
+    "company": "Mandate Agency",
+    "country": "南非",
+    "tier": "A",
+    "phone": "+27 71 471 0518",
+    "email": "shegun@mandate.agency.",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】安装和零售商\n【国家/地区】南非\n【网址】https://www.accesscontrol.lifestyle\n【重点跟进备忘】客户想要我们的控制器兼容他的app",
+    "logs": [
+      {
+        "id": "log-key-1",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：安装和零售商，国家：南非。备忘：客户想要我们的控制器兼容他的app"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-2",
+    "code": "VIP002",
+    "name": "Tom",
+    "company": "SafeHomeGatesFences",
+    "country": "中国",
+    "tier": "A",
+    "phone": "",
+    "email": "SafeHomeGatesFences",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】安装商\n【国家/地区】中国\n【网址】\n【重点跟进备忘】客户很墨迹，一直不确定订单",
+    "logs": [
+      {
+        "id": "log-key-2",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：安装商，国家：中国。备忘：客户很墨迹，一直不确定订单"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-3",
+    "code": "VIP003",
+    "name": "Stella",
+    "company": "BUILDER'S CHOICE",
+    "country": "关岛",
+    "tier": "A",
+    "phone": "akastella",
+    "email": "stellachina@aliyun.com",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】\n【国家/地区】关岛\n【网址】\n【重点跟进备忘】客户第一次小批量，但是要报关",
+    "logs": [
+      {
+        "id": "log-key-3",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：，国家：关岛。备忘：客户第一次小批量，但是要报关"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-4",
+    "code": "VIP004",
+    "name": "Danial setayesh",
+    "company": "Danial setayesh",
+    "country": "伊朗",
+    "tier": "A",
+    "phone": "989337338569",
+    "email": "Danialdark12098@gmail.com",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】零售商\n【国家/地区】伊朗\n【网址】\n【重点跟进备忘】PKM-C022-2，100套C08.客户最后确定的时候太墨迹啦。",
+    "logs": [
+      {
+        "id": "log-key-4",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：零售商，国家：伊朗。备忘：PKM-C022-2，100套C08.客户最后确定的时候太墨迹啦。"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-5",
+    "code": "VIP005",
+    "name": "José Luis Tamayo",
+    "company": "DOORTEC accesos automáticos",
+    "country": "厄瓜多尔",
+    "tier": "A",
+    "phone": "+593 98 799 7060",
+    "email": "garajestamayovelastegui@hotmail.com",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】安装+零售\n【国家/地区】厄瓜多尔\n【网址】https://l.facebook.com/l.php?u=http%3A%2F%2Fwww.doortech.tech%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExSmt6U3BzMzB5cTY0YU9xcXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR78dOW_FOnTkRNtyGTgkSFqRPeyzYNRSbj7nepWcTol9gyqnYLMCvGGeZtg6w_aem_Q0X2V1Fcet_hpmbxSs1CeA&h=AUBQ8EDhr6ThFnghjSaomT4Pi0UsPxZufajSiK-FY8FWgTS3kSsl-mht_tNu1jRmLYUykdSzqdxFJiOt31LSuTUE8aimHA4LtpEtkyAxHOuPdEJgpXhgTrb3vGMjXHi-CNsbjz-nRUukyWd0gmmS\n【重点跟进备忘】对12DP,感兴趣",
+    "logs": [
+      {
+        "id": "log-key-5",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：安装+零售，国家：厄瓜多尔。备忘：对12DP,感兴趣"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-6",
+    "code": "VIP006",
+    "name": "pep",
+    "company": "pep (企业)",
+    "country": "西班牙",
+    "tier": "A",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】网店\n【国家/地区】西班牙\n【网址】\n【重点跟进备忘】采购基本全系列都有",
+    "logs": [
+      {
+        "id": "log-key-6",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：网店，国家：西班牙。备忘：采购基本全系列都有"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-7",
+    "code": "VIP007",
+    "name": "Bilal Nunhuck",
+    "company": "ABS Hardware Clinic",
+    "country": "毛里求斯",
+    "tier": "A",
+    "phone": "",
+    "email": "",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】\n【国家/地区】毛里求斯\n【网址】\n【重点跟进备忘】对B024感兴趣",
+    "logs": [
+      {
+        "id": "log-key-7",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：，国家：毛里求斯。备忘：对B024感兴趣"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-8",
+    "code": "VIP008",
+    "name": "Paul Gicho",
+    "company": "SpinTechKE",
+    "country": "非洲",
+    "tier": "A",
+    "phone": "SpinTechKE",
+    "email": "",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】安装+零售商\n【国家/地区】非洲\n【网址】\n【重点跟进备忘】客户对B024感兴趣，给客户降价，客户还是没能付款，一直没有回复",
+    "logs": [
+      {
+        "id": "log-key-8",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：安装+零售商，国家：非洲。备忘：客户对B024感兴趣，给客户降价，客户还是没能付款，一直没有回复"
+      }
+    ]
+  },
+  {
+    "id": "cust-key-9",
+    "code": "VIP009",
+    "name": "Richard Burgin",
+    "company": "pryor's fabricating and welding",
+    "country": "圣文森特和格林纳丁斯",
+    "tier": "A",
+    "phone": "17845314755",
+    "email": "richardburgin9@gmail.com",
+    "productNeeds": "特种门机及配套系统（重点跟进）",
+    "estimatedAmount": "",
+    "stage": "商务谈判",
+    "lastFollowUp": "2026-11-13",
+    "nextFollowUp": "2026-11-15",
+    "notes": "【客户类型】\n【国家/地区】圣文森特和格林纳丁斯\n【网址】\n【重点跟进备忘】客户对B024和PKM的一整套都感兴趣。并且7月底会进行采购。",
+    "logs": [
+      {
+        "id": "log-key-9",
+        "date": "2026-11-13 16:30",
+        "content": "【重点客户档案】类型：，国家：圣文森特和格林纳丁斯。备忘：客户对B024和PKM的一整套都感兴趣。并且7月底会进行采购。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,930 @@
+import React, { useState, useMemo } from 'react';
+import {
+  Sparkles,
+  Package,
+  Wrench,
+  MessageSquare,
+  FileText,
+  Image,
+  Upload,
+  Plus,
+  Trash2,
+  Edit3,
+  Copy,
+  Check,
+  Search,
+  Download,
+  FileSpreadsheet,
+  HelpCircle,
+  Eye,
+  X,
+  ExternalLink
+} from 'lucide-react';
+import * as XLSX from 'xlsx';
+
+// 初始默认产品知识库（卖点、售后FAQ与排障、营销话术，可随业务随时新增、编辑、导入文件和照片）
+const DEFAULT_PRODUCT_KNOWLEDGE = [
+  {
+    id: 'pk-1',
+    model: 'PKM-C022',
+    name: '重型双臂平开门机 (全套)',
+    category: '平开门机',
+    sellingPoints: [
+      '双电机强劲动力：单门承重高达 300kg / 扇，门宽可达 2.5 米，强抗风压。',
+      '纯铜蜗轮减速箱与不锈钢推杆，经 10 万次无故障寿命耐久测试。',
+      '停电应急快开：配置专属机械离合释放钥匙，遇停电可手推门自如。',
+      '标配软启动与慢停止缓冲，运行平稳低噪音，保护大门结构免受冲击。'
+    ],
+    afterSales: [
+      {
+        question: '门机接通电源后无任何反应，主板指示灯不亮？',
+        answer: '先检查变压器初级 220V/110V 交流输入插头及主控板保险丝（通常为 5A/10A）是否烧断，若烧断更换备用保险管；同时排查电源线接触。'
+      },
+      {
+        question: '门关到底后立刻自动反弹开门（防夹触发）？',
+        answer: '检查关门行程限位是否调得过紧导致碰到机械硬限位触发过载保护；或检查红外对射安全探头镜面是否有灰尘/落叶遮挡阻断光束。'
+      },
+      {
+        question: '遥控器距离变短或遥控失灵？',
+        answer: '更换遥控器电池（27A 12V）；检查控制箱天线引出线是否拉直并远离金属屏蔽体；可重新长按主板配对键 8 秒清码后重新对码。'
+      }
+    ],
+    marketingScripts: [
+      {
+        title: '海外采购商开场推荐',
+        content: 'PKM-C022 is our flagship heavy-duty swing gate opener, certified with CE/EMC. Widely exported to Europe, the Middle East, and Australia. Supports customized branding, OEM controller boxes, and waterproof IP55 rated. Samples ready for quick dispatch.'
+      },
+      {
+        title: '面对价格竞争时的品质说服',
+        content: '我们的 PKM-C022 核心电机采用 100% 纯铜线圈与锻造蜗轮，非市面上低价的翻新铝线。售后返修率常年低于 0.3%，能极大节省您在当地的售后上门工程师维护成本。'
+      }
+    ],
+    images: [],
+    documents: []
+  },
+  {
+    id: 'pk-2',
+    model: 'K508',
+    name: '工业级平移门开门机 (800kg承重)',
+    category: '平移门机',
+    sellingPoints: [
+      '强悍承重：适用于 800kg 工业大门/小区移门，油浸/干式电机任选。',
+      '全金属齿轮箱，耐高低温（-25℃ ~ +65℃），风雪严寒环境依旧稳定运行。',
+      '集成微电脑智能主板，支持外接红外防夹、报警闪灯、地感线圈与刷卡门禁。'
+    ],
+    afterSales: [
+      {
+        question: '平移门启动时打滑或伴随异响？',
+        answer: '检查齿轮与齿条啮合间隙，标准间隙应保持在 1.5mm - 2mm，避免门体重量直接压在驱动齿轮上；检查门底轨道是否积石子杂物。'
+      },
+      {
+        question: '电机转动但齿轮不带动大门移动？',
+        answer: '检查离合器是否处于脱开状态（手动锁紧离合钥匙顺时针拧紧到底即可锁定齿轮连动）。'
+      }
+    ],
+    marketingScripts: [
+      {
+        title: '工程承包商与集成商话术',
+        content: 'K508 is engineered for heavy traffic and commercial environments. Tested under 24/7 continuous duty cycle with magnetic limit switches. Comes with a 2-year warranty and complete accessory kit including 4m gear racks.'
+      }
+    ],
+    images: [],
+    documents: []
+  },
+  {
+    id: 'pk-3',
+    model: 'B024',
+    name: '24V低压直流无刷平开门电机',
+    category: '直流电机',
+    sellingPoints: [
+      '24V 安全直流低电压供电，杜绝漏电触电隐患，支持太阳能板与蓄电池供电系统。',
+      '无刷直流变频电机，发热量极低，无碳刷磨损，寿命提升 3 倍。',
+      '遇阻反弹力度精准多级可调，高灵敏度防夹保障人车绝对安全。'
+    ],
+    afterSales: [
+      {
+        question: '外接太阳能板时电池充不满电？',
+        answer: '检查太阳能控制器接线极性（先接蓄电池，再接太阳能板）；确保太阳能板无阴影遮挡并保持 30-45 度倾角正对阳光。'
+      }
+    ],
+    marketingScripts: [
+      {
+        title: '绿色能源与澳洲/美洲离网农场话术',
+        content: 'B024 24V DC brushless system is perfect for ranches and remote properties with no AC grid power. Compatible with 24V solar kit and backup lithium battery. Ultra quiet and high duty cycle.'
+      }
+    ],
+    images: [],
+    documents: []
+  }
+];
+
+const STORAGE_KEY = 'yxl_product_knowledge_hub_v1';
+
+export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
+  const [knowledgeList, setKnowledgeList] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return DEFAULT_PRODUCT_KNOWLEDGE;
+  });
+
+  const [selectedId, setSelectedId] = useState(DEFAULT_PRODUCT_KNOWLEDGE[0].id);
+  const [activeSection, setActiveSection] = useState('ALL'); // 'ALL' | 'POINTS' | 'AFTER_SALES' | 'SCRIPTS' | 'MEDIA'
+  const [searchQuery, setSearchQuery] = useState('');
+  const [copiedKey, setCopiedKey] = useState(null);
+
+  // Modal for adding / editing product knowledge
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
+
+  // Quick Add Item Modals inside active product
+  const [newPointText, setNewPointText] = useState('');
+  const [newFaqQ, setNewFaqQ] = useState('');
+  const [newFaqA, setNewFaqA] = useState('');
+  const [newScriptTitle, setNewScriptTitle] = useState('');
+  const [newScriptContent, setNewScriptContent] = useState('');
+
+  // Save to localStorage
+  const saveList = (newList) => {
+    setKnowledgeList(newList);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
+    } catch (e) {}
+  };
+
+  const activeProduct = useMemo(() => {
+    return knowledgeList.find(p => p.id === selectedId) || knowledgeList[0] || null;
+  }, [knowledgeList, selectedId]);
+
+  const filteredProducts = useMemo(() => {
+    if (!searchQuery.trim()) return knowledgeList;
+    const q = searchQuery.toLowerCase();
+    return knowledgeList.filter(p => 
+      p.model.toLowerCase().includes(q) ||
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.sellingPoints && p.sellingPoints.some(pt => pt.toLowerCase().includes(q))) ||
+      (p.afterSales && p.afterSales.some(f => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))) ||
+      (p.marketingScripts && p.marketingScripts.some(s => s.title.toLowerCase().includes(q) || s.content.toLowerCase().includes(q)))
+    );
+  }, [knowledgeList, searchQuery]);
+
+  const copyToClipboard = (text, key) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
+  };
+
+  // Handle Image Upload (Local Base64 for instant preview & persistence)
+  const handleImageUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length || !activeProduct) return;
+
+    files.forEach(file => {
+      if (!file.type.startsWith('image/')) {
+        alert('仅支持上传图片格式（JPG/PNG/WEBP）！');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const base64 = evt.target.result;
+        const newImg = {
+          id: 'img-' + Date.now() + Math.random().toString(36).substring(2, 6),
+          name: file.name,
+          url: base64,
+          uploadedAt: new Date().toLocaleDateString('zh-CN')
+        };
+
+        const updated = knowledgeList.map(p => {
+          if (p.id === activeProduct.id) {
+            return {
+              ...p,
+              images: [...(p.images || []), newImg]
+            };
+          }
+          return p;
+        });
+        saveList(updated);
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
+
+  // Handle Document Upload (PDF, Word, Spec sheets, manuals)
+  const handleDocumentUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length || !activeProduct) return;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const base64 = evt.target.result;
+        const newDoc = {
+          id: 'doc-' + Date.now() + Math.random().toString(36).substring(2, 6),
+          name: file.name,
+          size: (file.size / 1024).toFixed(1) + ' KB',
+          url: base64,
+          uploadedAt: new Date().toLocaleDateString('zh-CN')
+        };
+
+        const updated = knowledgeList.map(p => {
+          if (p.id === activeProduct.id) {
+            return {
+              ...p,
+              documents: [...(p.documents || []), newDoc]
+            };
+          }
+          return p;
+        });
+        saveList(updated);
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
+
+  // Add new selling point
+  const handleAddSellingPoint = () => {
+    if (!newPointText.trim() || !activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          sellingPoints: [...(p.sellingPoints || []), newPointText.trim()]
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+    setNewPointText('');
+  };
+
+  // Delete selling point
+  const handleDeleteSellingPoint = (idx) => {
+    if (!activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          sellingPoints: p.sellingPoints.filter((_, i) => i !== idx)
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+  };
+
+  // Add FAQ
+  const handleAddFaq = () => {
+    if (!newFaqQ.trim() || !newFaqA.trim() || !activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          afterSales: [...(p.afterSales || []), { question: newFaqQ.trim(), answer: newFaqA.trim() }]
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+    setNewFaqQ('');
+    setNewFaqA('');
+  };
+
+  // Delete FAQ
+  const handleDeleteFaq = (idx) => {
+    if (!activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          afterSales: p.afterSales.filter((_, i) => i !== idx)
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+  };
+
+  // Add Marketing Script
+  const handleAddScript = () => {
+    if (!newScriptTitle.trim() || !newScriptContent.trim() || !activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          marketingScripts: [...(p.marketingScripts || []), { title: newScriptTitle.trim(), content: newScriptContent.trim() }]
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+    setNewScriptTitle('');
+    setNewScriptContent('');
+  };
+
+  // Delete Script
+  const handleDeleteScript = (idx) => {
+    if (!activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          marketingScripts: p.marketingScripts.filter((_, i) => i !== idx)
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+  };
+
+  // Delete Media
+  const handleDeleteImage = (imgId) => {
+    if (!activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          images: (p.images || []).filter(img => img.id !== imgId)
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+  };
+
+  const handleDeleteDocument = (docId) => {
+    if (!activeProduct) return;
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          documents: (p.documents || []).filter(d => d.id !== docId)
+        };
+      }
+      return p;
+    });
+    saveList(updated);
+  };
+
+  // Add / Create New Product Model
+  const handleCreateNewProduct = () => {
+    const model = prompt('请输入新产品型号（如 PKM-A03）：');
+    if (!model) return;
+    const name = prompt('请输入产品全名：') || model;
+    const category = prompt('请输入产品分类（如 平开门机 / 平移门机）：') || '通用配件';
+
+    const newItem = {
+      id: 'pk-' + Date.now(),
+      model: model.trim(),
+      name: name.trim(),
+      category: category.trim(),
+      sellingPoints: ['请添加产品核心卖点'],
+      afterSales: [{ question: '常见故障排查说明', answer: '排查指引及售后政策说明' }],
+      marketingScripts: [{ title: '推荐话术', content: '向客户介绍此产品的标准外贸沟通推荐话术。' }],
+      images: [],
+      documents: []
+    };
+
+    const updated = [newItem, ...knowledgeList];
+    saveList(updated);
+    setSelectedId(newItem.id);
+  };
+
+  // Export Knowledge to Excel
+  const handleExportKnowledge = () => {
+    const rows = [];
+    knowledgeList.forEach(p => {
+      const spText = (p.sellingPoints || []).join('\n• ');
+      const faqText = (p.afterSales || []).map(f => `问：${f.question}\n答：${f.answer}`).join('\n\n');
+      const scriptText = (p.marketingScripts || []).map(s => `【${s.title}】\n${s.content}`).join('\n\n');
+
+      rows.push({
+        '产品型号': p.model,
+        '产品名称': p.name,
+        '所属品类': p.category,
+        '产品核心卖点': spText ? '• ' + spText : '',
+        '售后常见问题与排障FAQ': faqText,
+        '营销与沟通转化话术': scriptText,
+        '照片/说明书附件数': `${(p.images || []).length}张图片 / ${(p.documents || []).length}份文档`
+      });
+    });
+
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '产品卖点与售后话术');
+    XLSX.writeFile(wb, `产品卖点售后与营销话术库_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Top Banner */}
+      <div className="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 rounded-2xl p-6 text-white shadow-md flex items-center justify-between flex-wrap gap-4">
+        <div className="space-y-1.5 max-w-2xl">
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="p-2 bg-white/10 backdrop-blur-md rounded-xl">
+              <Sparkles className="w-6 h-6 text-pink-200" />
+            </div>
+            <h1 className="text-xl font-black tracking-tight">产品卖点 · 售后排障 · 营销话术工作台</h1>
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 border border-white/30 text-pink-100 text-xs font-semibold">
+              支持上传照片、图纸与说明书文件
+            </span>
+          </div>
+          <p className="text-xs text-purple-100/90 leading-relaxed">
+            集中管理各型号产品的**核心优势卖点**、**售后排查FAQ指引**与**高转化销售话术**，支持直接上传产品实拍照片和技术手册附件，跟进客户一键复制调用。
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleExportKnowledge}
+            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 shadow-sm transition-all flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>导出话术文档Excel</span>
+          </button>
+
+          <button
+            onClick={() => onNavigateTab && onNavigateTab('quotation')}
+            className="px-4 py-2 rounded-xl bg-white text-indigo-800 font-bold text-xs hover:bg-pink-50 shadow-sm transition-all flex items-center gap-1.5"
+          >
+            <span>进入产品报价工作台</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Grid: Left Products Nav, Right Content Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        {/* Left Column: Product Selector (4 Cols) */}
+        <div className="lg:col-span-4 space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div className="flex items-center gap-2">
+                <Package className="w-4 h-4 text-indigo-600" />
+                <h3 className="font-bold text-slate-800 text-sm">产品知识库型号</h3>
+              </div>
+              <button
+                onClick={handleCreateNewProduct}
+                className="px-2.5 py-1 text-xs font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg flex items-center gap-1 transition-all"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>+ 新建型号</span>
+              </button>
+            </div>
+
+            {/* Search */}
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="搜索型号、名称或卖点关键词..."
+                className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              />
+            </div>
+
+            {/* Product List */}
+            <div className="divide-y divide-slate-100 max-h-[550px] overflow-y-auto space-y-1">
+              {filteredProducts.map(p => {
+                const isSelected = p.id === selectedId;
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => setSelectedId(p.id)}
+                    className={`p-3 rounded-xl cursor-pointer transition-all ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 font-bold shadow-2xs'
+                        : 'hover:bg-slate-50 border border-transparent'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-100">
+                        {p.model}
+                      </span>
+                      <span className="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+                        {p.category}
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-800 font-medium truncate">
+                      {p.name}
+                    </div>
+                    <div className="flex items-center gap-3 mt-1.5 text-[10px] text-slate-400">
+                      <span>{(p.sellingPoints || []).length} 条卖点</span>
+                      <span>{(p.afterSales || []).length} 条售后FAQ</span>
+                      <span>{(p.images || []).length} 张照片</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Detailed Knowledge Panel (8 Cols) */}
+        <div className="lg:col-span-8 space-y-4">
+          {activeProduct ? (
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-6">
+              
+              {/* Product Header */}
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4 flex-wrap gap-3">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-mono font-black text-sm shadow-xs">
+                      {activeProduct.model}
+                    </span>
+                    <h2 className="text-base font-bold text-slate-900">
+                      {activeProduct.name}
+                    </h2>
+                    <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                      {activeProduct.category}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">
+                    随手查看核心卖点、售后排障指导、外贸跟进话术，随时上传产品照片与技术文档。
+                  </p>
+                </div>
+
+                {/* Sub Tab Switcher */}
+                <div className="flex items-center bg-slate-100 p-1 rounded-xl gap-1 text-xs font-semibold">
+                  {[
+                    { id: 'ALL', label: '全部' },
+                    { id: 'POINTS', label: '💎 核心卖点' },
+                    { id: 'AFTER_SALES', label: '🔧 售后排障' },
+                    { id: 'SCRIPTS', label: '💬 营销话术' },
+                    { id: 'MEDIA', label: '📷 照片与文件' }
+                  ].map(tab => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveSection(tab.id)}
+                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                        activeSection === tab.id
+                          ? 'bg-white text-indigo-700 shadow-xs font-bold'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 1. Selling Points Section */}
+              {(activeSection === 'ALL' || activeSection === 'POINTS') && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-4 bg-amber-500 rounded" />
+                      <h3 className="text-sm font-bold text-slate-800">
+                        产品核心卖点与亮点 ({(activeProduct.sellingPoints || []).length})
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {(activeProduct.sellingPoints || []).map((point, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 bg-amber-50/40 border border-amber-200/80 rounded-xl flex items-start justify-between gap-3 text-xs group hover:bg-amber-50 transition-colors"
+                      >
+                        <div className="flex items-start gap-2">
+                          <span className="w-5 h-5 rounded-full bg-amber-200 text-amber-800 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <span className="text-slate-800 font-medium leading-relaxed">
+                            {point}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 shrink-0">
+                          <button
+                            onClick={() => copyToClipboard(point, `pt-${idx}`)}
+                            className="p-1 rounded text-slate-500 hover:text-amber-700 hover:bg-white transition-colors"
+                            title="复制卖点"
+                          >
+                            {copiedKey === `pt-${idx}` ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                          </button>
+                          <button
+                            onClick={() => handleDeleteSellingPoint(idx)}
+                            className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-white transition-colors"
+                            title="删除"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Add Selling Point Input */}
+                  <div className="flex items-center gap-2 pt-1">
+                    <input
+                      type="text"
+                      value={newPointText}
+                      onChange={(e) => setNewPointText(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleAddSellingPoint()}
+                      placeholder="新增一条核心技术优势/卖点（按 Enter 快捷添加）..."
+                      className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    />
+                    <button
+                      onClick={handleAddSellingPoint}
+                      className="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+                    >
+                      添加卖点
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* 2. After-Sales Troubleshooting & FAQ */}
+              {(activeSection === 'ALL' || activeSection === 'AFTER_SALES') && (
+                <div className="space-y-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-4 bg-sky-500 rounded" />
+                      <h3 className="text-sm font-bold text-slate-800">
+                        售后技术排障与常见问题 FAQ ({(activeProduct.afterSales || []).length})
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {(activeProduct.afterSales || []).map((faq, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 bg-sky-50/30 border border-sky-200/80 rounded-xl space-y-2 text-xs group hover:bg-sky-50/60 transition-colors"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                            <HelpCircle className="w-4 h-4 text-sky-600 shrink-0" />
+                            <span>{faq.question}</span>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              onClick={() => copyToClipboard(`【故障问题】${faq.question}\n【排查指引】${faq.answer}`, `faq-${idx}`)}
+                              className="p-1 rounded text-slate-500 hover:text-sky-700 hover:bg-white transition-colors"
+                              title="复制问题与解答"
+                            >
+                              {copiedKey === `faq-${idx}` ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteFaq(idx)}
+                              className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-white transition-colors"
+                              title="删除"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="text-slate-600 leading-relaxed bg-white p-2.5 rounded-lg border border-sky-100 font-normal">
+                          {faq.answer}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Add FAQ Form */}
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <input
+                      type="text"
+                      value={newFaqQ}
+                      onChange={(e) => setNewFaqQ(e.target.value)}
+                      placeholder="输入售后常见故障/问题（如：电机启动异响打滑怎么办？）"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                    />
+                    <textarea
+                      rows={2}
+                      value={newFaqA}
+                      onChange={(e) => setNewFaqA(e.target.value)}
+                      placeholder="输入详细的售后排查步骤与解决方案..."
+                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                    />
+                    <div className="flex justify-end">
+                      <button
+                        onClick={handleAddFaq}
+                        className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs"
+                      >
+                        + 保存售后FAQ
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 3. Marketing & Sales Scripts */}
+              {(activeSection === 'ALL' || activeSection === 'SCRIPTS') && (
+                <div className="space-y-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-4 bg-purple-500 rounded" />
+                      <h3 className="text-sm font-bold text-slate-800">
+                        该型号专属营销与沟通话术 ({(activeProduct.marketingScripts || []).length})
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {(activeProduct.marketingScripts || []).map((script, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 bg-purple-50/30 border border-purple-200/80 rounded-xl space-y-2 text-xs group hover:bg-purple-50/60 transition-colors"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-purple-950">
+                            【{script.title}】
+                          </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              onClick={() => copyToClipboard(script.content, `sc-${idx}`)}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white hover:bg-purple-100 text-purple-700 font-semibold border border-purple-200 shadow-2xs transition-all"
+                            >
+                              {copiedKey === `sc-${idx}` ? (
+                                <>
+                                  <Check className="w-3 h-3 text-emerald-600" />
+                                  <span>已复制</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3 h-3" />
+                                  <span>一键复制话术</span>
+                                </>
+                              )}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteScript(idx)}
+                              className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-white transition-colors"
+                              title="删除"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="text-slate-700 leading-relaxed bg-white p-2.5 rounded-lg border border-purple-100 font-mono text-[11px]">
+                          {script.content}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Add Script Form */}
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
+                    <input
+                      type="text"
+                      value={newScriptTitle}
+                      onChange={(e) => setNewScriptTitle(e.target.value)}
+                      placeholder="话术标题（如：展会获客跟进话术、WhatsApp 催单样单等）"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                    />
+                    <textarea
+                      rows={2}
+                      value={newScriptContent}
+                      onChange={(e) => setNewScriptContent(e.target.value)}
+                      placeholder="话术具体中英文沟通正文..."
+                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+                    />
+                    <div className="flex justify-end">
+                      <button
+                        onClick={handleAddScript}
+                        className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs"
+                      >
+                        + 保存营销话术
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 4. Media & Document Attachments (Photos, Specs, Manuals) */}
+              {(activeSection === 'ALL' || activeSection === 'MEDIA') && (
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-4 bg-emerald-500 rounded" />
+                      <h3 className="text-sm font-bold text-slate-800">
+                        产品照片实拍与说明书附件
+                      </h3>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <label className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all">
+                        <Image className="w-3.5 h-3.5" />
+                        <span>上传照片</span>
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/*"
+                          onChange={handleImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+
+                      <label className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all">
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>上传文件/说明书</span>
+                        <input
+                          type="file"
+                          multiple
+                          accept=".pdf,.doc,.docx,.xlsx,.xls,.txt"
+                          onChange={handleDocumentUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Image Grid */}
+                  <div>
+                    <span className="text-xs font-bold text-slate-700 mb-2 block">
+                      📷 产品实拍与结构图 ({(activeProduct.images || []).length})
+                    </span>
+                    {(activeProduct.images || []).length === 0 ? (
+                      <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400 bg-slate-50/50">
+                        暂未上传照片，可点击右上角「上传照片」添加实拍图、尺寸图或结构照片
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {activeProduct.images.map(img => (
+                          <div key={img.id} className="relative group rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                            <img
+                              src={img.url}
+                              alt={img.name}
+                              className="w-full h-28 object-cover"
+                            />
+                            <div className="p-1.5 text-[10px] text-slate-600 truncate bg-white">
+                              {img.name}
+                            </div>
+                            <button
+                              onClick={() => handleDeleteImage(img.id)}
+                              className="absolute top-1.5 right-1.5 p-1 rounded-full bg-slate-900/70 hover:bg-rose-600 text-white transition-all opacity-0 group-hover:opacity-100 shadow-sm"
+                              title="删除图片"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Document List */}
+                  <div>
+                    <span className="text-xs font-bold text-slate-700 mb-2 block">
+                      📄 技术手册、规格书与安装说明文档 ({(activeProduct.documents || []).length})
+                    </span>
+                    {(activeProduct.documents || []).length === 0 ? (
+                      <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400 bg-slate-50/50">
+                        暂无说明书文件，可点击右上角「上传文件/说明书」添加 PDF、Word 或参数表格
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {activeProduct.documents.map(doc => (
+                          <div key={doc.id} className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <FileText className="w-4 h-4 text-blue-600 shrink-0" />
+                              <div className="truncate">
+                                <p className="font-semibold text-slate-800 truncate">{doc.name}</p>
+                                <span className="text-[10px] text-slate-400">{doc.size} · {doc.uploadedAt}</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <a
+                                href={doc.url}
+                                download={doc.name}
+                                className="p-1 text-slate-500 hover:text-blue-600 rounded"
+                                title="下载文件"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                              </a>
+                              <button
+                                onClick={() => handleDeleteDocument(doc.id)}
+                                className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                                title="删除"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                </div>
+              )}
+
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-400">
+              请从左侧选择一个产品型号查看
+            </div>
+          )}
+        </div>
+
+      </div>
+    </div>
+  );
+}

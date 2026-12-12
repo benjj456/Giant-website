@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "siteId": "eb1dnqzfsiv75e8b",
+  "name": "b2b-sales-workbench",
+  "kind": "react-vite",
+  "devCommand": "vite",
+  "buildCommand": "vite build",
+  "outputDir": "dist",
+  "entry": "index.html",
+  "createdBy": "accio-site-builder",
+  "createdAt": "2026-11-13T07:29:45.238Z",
+  "siteIdSyncStatus": "synced",
+  "installedAt": "2026-11-13T07:37:09.613Z",
+  "databaseUrl": "",
+  "subdomain": "yxl1121st",
+  "publishedUrl": "https://yxl1121st.site.accio.ai",
+  "publishedAt": "2026-12-12T02:25:36.364Z",
+  "deployId": "dep_1797042322316_3ae1d27f"
+}
