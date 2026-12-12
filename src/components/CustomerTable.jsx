@@ -330,7 +330,7 @@ export default function CustomerTable({
 
                 return (
                   <tr 
-                    key={c.id} 
+                    key={`${c.id || 'cust'}-${globalIndex}`} 
                     className="hover:bg-blue-50/40 transition-colors group cursor-pointer"
                     onClick={() => onSelectCustomer(c)}
                   >
