@@ -34,7 +34,7 @@ import {
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import machinePriceCatalog from '../data/machinePriceCatalog.json';
-import { calculateZhongtongShipping, PROVINCE_OPTIONS } from '../data/zhongtongShippingData';
+import { calculateZhongtongShipping, PROVINCE_OPTIONS, findProvinceRate } from '../data/zhongtongShippingData';
 
 const STORAGE_CATALOG_KEY = 'b2b_sales_machine_catalog_v2';
 const STORAGE_ITEMS_KEY = 'b2b_sales_quote_items_v2';
@@ -443,7 +443,8 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
           lengthCm: updatedProd.lengthCm,
           widthCm: updatedProd.widthCm,
           heightCm: updatedProd.heightCm,
-          priceRmb: item.isCustomPrice ? item.priceRmb : updatedProd.basePriceRmb
+          priceRmb: updatedProd.basePriceRmb,
+          isCustomPrice: false
         };
       }
       return item;
@@ -497,14 +498,28 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
 
     let shippingRmb = 0;
     let shippingText = '不含运费';
+    let isHeavyBulk = false;
     if (includeShipping && finalBillWeight > 0) {
       const shipRes = calculateZhongtongShipping({
         province: shippingProvince,
         weightKg: finalBillWeight,
         exchangeRate: fxRate
       });
-      shippingRmb = shipRes.rawRmb || 0;
-      shippingText = `中通快运发往${shippingProvince} (${finalBillWeight}kg计费重): ¥${shippingRmb.toFixed(2)}`;
+      if (shipRes.rawRmb !== null && shipRes.rawRmb !== undefined) {
+        shippingRmb = shipRes.rawRmb;
+        shippingText = `中通快运发往${shippingProvince} (${finalBillWeight}kg计费重): ¥${shippingRmb.toFixed(2)}`;
+      } else if (finalBillWeight >= 1000) {
+        // 大宗一吨以上按该省 over500 阶梯基准核算参考运费，防止出现 0 元被误读为包邮
+        isHeavyBulk = true;
+        const rateInfo = findProvinceRate(shippingProvince);
+        const unitP = (rateInfo && rateInfo.over500) ? rateInfo.over500 : 0.6;
+        const baseP = (rateInfo && rateInfo.basePrice) ? rateInfo.basePrice : 30;
+        shippingRmb = Number((baseP + finalBillWeight * unitP).toFixed(2));
+        shippingText = `中通快运发往${shippingProvince} (${finalBillWeight}kg计费重): 约¥${shippingRmb.toFixed(2)} (大宗≥1吨参考价，建议联系中通网点获取更优一口价)`;
+      } else {
+        shippingRmb = 0;
+        shippingText = `中通发往${shippingProvince} (${finalBillWeight}kg): 运费需网点人工确认`;
+      }
     }
 
     const grandTotalRmb = discountedSubtotalRmb + shippingRmb;
