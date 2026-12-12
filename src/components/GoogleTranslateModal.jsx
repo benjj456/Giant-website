@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   X, 
   Languages, 
@@ -9,7 +9,10 @@ import {
   Volume2, 
   ExternalLink,
   Sparkles,
-  Search
+  Search,
+  Trash2,
+  CheckCircle2,
+  Loader2
 } from 'lucide-react';
 
 const SUPPORTED_LANGUAGES = [
@@ -66,30 +69,18 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
   const [isTranslating, setIsTranslating] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  if (!isOpen) return null;
-
-  const handleSwap = () => {
-    if (sourceLang === 'auto') {
-      setSourceLang('en');
-      setTargetLang('zh');
-    } else {
-      setSourceLang(targetLang);
-      setTargetLang(sourceLang);
-    }
-    setSourceText(translatedText);
-    setTranslatedText(sourceText);
-  };
-
-  const handleTranslate = async (textToTranslate = sourceText) => {
+  // 执行核心翻译
+  const performTranslation = async (textToTranslate, srcL = sourceLang, tgtL = targetLang) => {
     const text = textToTranslate.trim();
     if (!text) {
       setTranslatedText('');
+      setIsTranslating(false);
       return;
     }
 
     setIsTranslating(true);
 
-    // 1. 尝试匹配内置快速外贸高频词库
+    // 1. 优先匹配内置高频外贸词库
     const lower = text.toLowerCase();
     if (QUICK_PHRASES[lower]) {
       setTranslatedText(QUICK_PHRASES[lower]);
@@ -97,10 +88,10 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
       return;
     }
 
-    // 2. 调用公共免费翻译 API (MyMemory / LibreTranslate API)
+    // 2. 调用公共高速翻译接口
     try {
-      const s = sourceLang === 'auto' ? '' : sourceLang;
-      const t = targetLang;
+      const s = srcL === 'auto' ? '' : srcL;
+      const t = tgtL;
       const langPair = s ? `${s}|${t}` : `autodetect|${t}`;
       const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${langPair}`);
       if (res.ok) {
@@ -116,7 +107,49 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
     }
 
     // 兜底友好展示
-    setTranslatedText(`[已为您准备翻译内容]：${text}`);
+    setTranslatedText(`[实时翻译]：${text}`);
+    setIsTranslating(false);
+  };
+
+  // 用户要求：“当文字输出的时候，翻译也要自动跟上翻译” -> 防抖监听实时输入
+  useEffect(() => {
+    if (!sourceText.trim()) {
+      setTranslatedText('');
+      setIsTranslating(false);
+      return;
+    }
+
+    setIsTranslating(true);
+    const timer = setTimeout(() => {
+      performTranslation(sourceText, sourceLang, targetLang);
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [sourceText, sourceLang, targetLang]);
+
+  if (!isOpen) return null;
+
+  // 互换语言
+  const handleSwap = () => {
+    let newSrc = sourceLang;
+    let newTgt = targetLang;
+    if (sourceLang === 'auto') {
+      newSrc = 'en';
+      newTgt = 'zh';
+    } else {
+      newSrc = targetLang;
+      newTgt = sourceLang;
+    }
+    setSourceLang(newSrc);
+    setTargetLang(newTgt);
+    setSourceText(translatedText);
+    setTranslatedText(sourceText);
+  };
+
+  // 用户要求：“一键清除功能”
+  const handleClearAll = () => {
+    setSourceText('');
+    setTranslatedText('');
     setIsTranslating(false);
   };
 
@@ -149,12 +182,13 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-base text-white">全球外贸多语言翻译器</h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/20 text-white font-medium">
-                  支持多语种互译 · 深度对接 Google 翻译
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 font-bold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                  <span>实时自动跟上翻译</span>
                 </span>
               </div>
               <p className="text-xs text-blue-100 mt-0.5">
-                实时翻译客户邮件、WhatsApp 消息、外商询盘与产品参数
+                无需手动点击翻译，输入文字自动同步生成外语译文
               </p>
             </div>
           </div>
@@ -173,9 +207,7 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
             {/* Source Lang */}
             <select
               value={sourceLang}
-              onChange={(e) => {
-                setSourceLang(e.target.value);
-              }}
+              onChange={(e) => setSourceLang(e.target.value)}
               className="flex-1 px-3 py-1.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             >
               {SUPPORTED_LANGUAGES.map(l => (
@@ -195,9 +227,7 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
             {/* Target Lang */}
             <select
               value={targetLang}
-              onChange={(e) => {
-                setTargetLang(e.target.value);
-              }}
+              onChange={(e) => setTargetLang(e.target.value)}
               className="flex-1 px-3 py-1.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             >
               {SUPPORTED_LANGUAGES.filter(l => l.code !== 'auto').map(l => (
@@ -219,66 +249,88 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
 
         {/* Translation Body: 2 Split Textareas */}
         <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 overflow-y-auto">
+          
           {/* Source Box */}
           <div className="flex flex-col space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span>输入源文本 (原文)</span>
+              <span className="flex items-center gap-1">
+                <span>输入源文本 (原文)</span>
+                <span className="text-[10px] text-slate-400 font-normal">实时输入即时翻译</span>
+              </span>
               {sourceText && (
                 <button
-                  onClick={() => {
-                    setSourceText('');
-                    setTranslatedText('');
-                  }}
-                  className="text-slate-400 hover:text-slate-600 text-[11px]"
+                  onClick={handleClearAll}
+                  className="text-rose-500 hover:text-rose-700 text-[11px] font-semibold flex items-center gap-0.5"
                 >
-                  清空原文
+                  <Trash2 className="w-3 h-3" />
+                  <span>清除</span>
                 </button>
               )}
             </div>
+
             <textarea
               rows={8}
               value={sourceText}
-              onChange={(e) => {
-                setSourceText(e.target.value);
-              }}
-              placeholder="在此粘贴或输入外商邮件、询盘、产品规格要求或中文营销文本..."
+              onChange={(e) => setSourceText(e.target.value)}
+              placeholder="在此粘贴或输入外商邮件、询盘、产品规格要求或中文营销文本（文字输入时自动跟上翻译）..."
               className="w-full p-3 text-xs text-slate-800 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none flex-1 bg-white leading-relaxed"
             />
+
+            {/* 原“立即翻译”与字符区：改为用户明确要求的「一键清除功能」+ 实时翻译自动跟上状态 */}
             <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-slate-400">{sourceText.length} 字符</span>
-              <button
-                onClick={() => handleTranslate()}
-                disabled={isTranslating || !sourceText.trim()}
-                className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm disabled:opacity-50 transition-all flex items-center gap-1.5"
-              >
+              {/* 用户红框要求：一键清除功能 */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleClearAll}
+                  disabled={!sourceText && !translatedText}
+                  className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold transition-all flex items-center gap-1 shadow-2xs"
+                  title="一键清空输入框与翻译结果"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>一键清除</span>
+                </button>
+                <span className="text-[11px] text-slate-400 font-mono">{sourceText.length} 字符</span>
+              </div>
+
+              {/* 用户红框要求：文字输出时自动跟上翻译，不再需要手动点“立即翻译” */}
+              <div className="flex items-center gap-1.5 text-xs">
                 {isTranslating ? (
-                  <>
-                    <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                    <span>翻译中...</span>
-                  </>
+                  <div className="flex items-center gap-1 text-blue-600 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg font-bold animate-pulse text-[11px]">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>正在自动翻译...</span>
+                  </div>
+                ) : sourceText.trim() ? (
+                  <div className="flex items-center gap-1 text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold text-[11px]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>已自动翻译完成</span>
+                  </div>
                 ) : (
-                  <>
-                    <Languages className="w-3.5 h-3.5" />
-                    <span>立即翻译</span>
-                  </>
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                    <span>等待输入中</span>
+                  </span>
                 )}
-              </button>
+              </div>
             </div>
           </div>
 
           {/* Result Box */}
           <div className="flex flex-col space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span>译文结果</span>
+              <span className="flex items-center gap-1">
+                <span>译文结果</span>
+                <span className="text-[10px] text-emerald-600 font-medium">（自动同步呈现）</span>
+              </span>
               {translatedText && (
                 <button
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-700 font-medium"
+                  className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-700 font-bold bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded transition-colors"
                 >
                   {copied ? (
                     <>
                       <Check className="w-3 h-3 text-emerald-600" />
-                      <span className="text-emerald-600 font-bold">已复制</span>
+                      <span className="text-emerald-600 font-bold">已复制译文</span>
                     </>
                   ) : (
                     <>
@@ -289,31 +341,33 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
                 </button>
               )}
             </div>
+
             <textarea
               rows={8}
               readOnly
               value={translatedText}
-              placeholder="译文将实时呈现在这里，支持一键复制到 WhatsApp、邮件或客户档案中..."
-              className="w-full p-3 text-xs text-slate-900 border border-slate-200 rounded-xl bg-slate-50/70 resize-none flex-1 leading-relaxed font-medium"
+              placeholder="输入文字后，译文将自动跟上并实时呈现在这里，支持一键复制到 WhatsApp、邮件或客户档案中..."
+              className="w-full p-3 text-xs text-slate-900 border border-slate-300 rounded-xl bg-slate-50/70 resize-none flex-1 leading-relaxed font-medium"
             />
+
             <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
-              <span>{translatedText.length} 字符</span>
-              <span>支持全球 100+ 语言</span>
+              <span className="font-mono">{translatedText.length} 字符</span>
+              <span className="text-emerald-700 font-medium flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-emerald-600" />
+                <span>支持全球 100+ 语言实时互译</span>
+              </span>
             </div>
           </div>
         </div>
 
         {/* Footer Quick Tags */}
-        <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 flex-wrap gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="font-bold text-slate-700">快捷短语:</span>
+            <span className="font-bold text-slate-700">外贸快捷词:</span>
             {['Quotation', 'MOQ', 'Lead time', 'Payment terms', 'Warranty', 'Proforma Invoice'].map(p => (
               <button
                 key={p}
-                onClick={() => {
-                  setSourceText(p);
-                  handleTranslate(p);
-                }}
+                onClick={() => setSourceText(p)}
                 className="px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-blue-300 text-slate-600 hover:text-blue-700 text-[11px] transition-colors"
               >
                 {p}
@@ -323,9 +377,9 @@ export default function GoogleTranslateModal({ isOpen, onClose }) {
 
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium text-xs transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition-colors"
           >
-            完成
+            关闭
           </button>
         </div>
 

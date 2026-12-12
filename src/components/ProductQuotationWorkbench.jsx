@@ -1098,9 +1098,9 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
           </div>
         </div>
 
-        {/* 右侧：多商品组合报价单与总价核算器 (7列) */}
+        {/* 右侧：多商品组合报价单与总价核算器 (7列) - 容器加粗边框增强层级区分 */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-4">
+          <div className="bg-white rounded-2xl border-2 border-slate-300 shadow-md p-5 space-y-4">
             
             {/* 顶栏控制 */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
@@ -1147,28 +1147,28 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
                   return (
                     <div
                       key={item.id}
-                      className="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2.5 transition-all hover:border-slate-300 hover:bg-slate-50"
+                      className="rounded-2xl border-2 border-indigo-400 bg-white shadow-md overflow-hidden transition-all hover:border-indigo-600 hover:shadow-lg"
                     >
-                      {/* 第一行：序号、型号输入修改、产品规格、重量尺寸快捷展示与编辑、移除按钮 */}
-                      <div className="flex items-center justify-between gap-3 flex-wrap">
+                      {/* 最上面：头部型号与规格栏（对比清晰，顶部边界醒目突出） */}
+                      <div className="px-4 py-2.5 bg-gradient-to-r from-slate-100 via-indigo-50/70 to-slate-100 border-b-2 border-indigo-200 flex items-center justify-between gap-3 flex-wrap">
                         <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-                          <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-mono text-[10px] font-bold">
+                          <span className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono text-xs font-black shadow-xs shrink-0">
                             {index + 1}
                           </span>
 
                           {/* 型号名称便捷输入修改 */}
-                          <div className="flex items-center gap-1">
-                            <span className="text-[10px] text-slate-400 font-medium">型号:</span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <span className="text-[11px] text-slate-500 font-bold">型号:</span>
                             <input
                               type="text"
                               value={item.model}
                               onChange={(e) => handleUpdateItemModel(item.id, e.target.value)}
-                              className="px-2 py-1 text-xs font-black font-mono text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 w-32"
+                              className="px-2.5 py-1 text-xs font-black font-mono text-indigo-900 bg-white border-2 border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 w-36 shadow-2xs"
                               title="您可以随时直接修改产品型号名称"
                             />
                           </div>
 
-                          <span className="text-xs font-bold text-slate-800 truncate" title={item.name}>
+                          <span className="text-xs font-black text-slate-800 truncate" title={item.name}>
                             {item.name}
                           </span>
 
@@ -1179,10 +1179,10 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
                               const target = catalog.find(p => p.id === item.productId) || item;
                               setEditingProduct({ ...target });
                             }}
-                            className="text-[10px] text-slate-500 hover:text-indigo-600 bg-white hover:bg-indigo-50 border border-slate-200 px-1.5 py-0.5 rounded flex items-center gap-1 transition-colors"
+                            className="text-[10px] text-slate-700 hover:text-indigo-700 bg-white hover:bg-indigo-50 border border-slate-300 hover:border-indigo-400 px-2 py-0.5 rounded-md flex items-center gap-1 font-mono font-medium transition-colors shadow-2xs shrink-0"
                             title="修改该型号单重与包装外箱尺寸"
                           >
-                            <Box className="w-3 h-3 text-slate-400" />
+                            <Box className="w-3.5 h-3.5 text-indigo-600" />
                             <span>{item.weightKg}kg | {item.lengthCm}×{item.widthCm}×{item.heightCm}cm</span>
                           </button>
                         </div>
@@ -1191,16 +1191,16 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
                           {item.isCustomPrice && (
                             <button
                               onClick={() => handleResetItemTierPrice(item.id)}
-                              className="text-[10px] text-indigo-600 hover:underline flex items-center gap-0.5"
+                              className="text-[11px] text-indigo-600 hover:underline font-bold flex items-center gap-1"
                               title="重置为官方阶梯底价"
                             >
-                              <RefreshCw className="w-2.5 h-2.5" />
+                              <RefreshCw className="w-3 h-3" />
                               <span>恢复阶梯价</span>
                             </button>
                           )}
                           <button
                             onClick={() => handleRemoveItem(item.id)}
-                            className="p-1 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded"
+                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                             title="从清单中删除"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1208,66 +1208,69 @@ export default function ProductQuotationWorkbench({ onNavigateTab }) {
                         </div>
                       </div>
 
-                      {/* 第二行：数量输入、单价（RMB/USD取整）编辑修改、小计计算（美金取整） */}
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white p-2.5 rounded-lg border border-slate-200/80 text-xs">
-                        
-                        {/* 数量输入 (3列) */}
-                        <div className="sm:col-span-3">
-                          <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">
-                            采购数量 ({item.unit})
-                          </label>
-                          <div className="flex items-center gap-1">
-                            <input
-                              type="number"
-                              min="1"
-                              value={item.quantity}
-                              onChange={(e) => handleUpdateItemQty(item.id, e.target.value)}
-                              className="w-full px-2 py-1 text-xs font-black text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                            />
-                            <span className="text-[11px] text-slate-400 font-bold shrink-0">{item.unit}</span>
+                      {/* 最下面：数量、单价与小计核算区域（独立底色、边界分明、下边界醒目突出） */}
+                      <div className="p-3.5 bg-slate-50/80 border-t-2 border-indigo-100">
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs">
+                          
+                          {/* 数量输入 (3列) */}
+                          <div className="sm:col-span-3">
+                            <label className="block text-[11px] text-slate-600 font-bold mb-1">
+                              采购数量 ({item.unit})
+                            </label>
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                type="number"
+                                min="1"
+                                value={item.quantity}
+                                onChange={(e) => handleUpdateItemQty(item.id, e.target.value)}
+                                className="w-full px-2.5 py-1.5 text-xs font-black text-slate-900 bg-white border-2 border-slate-300 focus:border-blue-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-2xs"
+                              />
+                              <span className="text-xs text-slate-600 font-bold shrink-0">{item.unit}</span>
+                            </div>
                           </div>
-                        </div>
 
-                        {/* 人民币单价（可便捷直接编辑！）(4列) */}
-                        <div className="sm:col-span-4">
-                          <label className="block text-[10px] text-slate-400 font-semibold mb-0.5 flex items-center justify-between">
-                            <span>核定单价 (RMB)</span>
-                            <span className="text-[9px] text-indigo-600 font-bold">{item.matchedTierLabel}</span>
-                          </label>
-                          <div className="flex items-center gap-1">
-                            <span className="text-slate-400 font-bold">¥</span>
-                            <input
-                              type="number"
-                              step="0.01"
-                              value={item.priceRmb}
-                              onChange={(e) => handleUpdateItemPriceRmb(item.id, e.target.value)}
-                              className="w-full px-2 py-1 text-xs font-black text-indigo-700 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                              title="单价随时可以手动修改，修改后自动同步换算美金与小计"
-                            />
+                          {/* 人民币单价（4列） */}
+                          <div className="sm:col-span-4">
+                            <label className="block text-[11px] text-slate-600 font-bold mb-1 flex items-center justify-between">
+                              <span>核定单价 (RMB)</span>
+                              <span className="text-[10px] text-indigo-700 bg-indigo-50 px-1.5 py-0.2 rounded border border-indigo-200 font-black">{item.matchedTierLabel}</span>
+                            </label>
+                            <div className="flex items-center gap-1">
+                              <span className="text-slate-500 font-black text-sm">¥</span>
+                              <input
+                                type="number"
+                                step="0.01"
+                                value={item.priceRmb}
+                                onChange={(e) => handleUpdateItemPriceRmb(item.id, e.target.value)}
+                                className="w-full px-2.5 py-1.5 text-xs font-black text-indigo-700 bg-white border-2 border-indigo-300 focus:border-indigo-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-2xs"
+                                title="单价随时可以手动修改，修改后自动同步换算美金与小计"
+                              />
+                            </div>
                           </div>
-                        </div>
 
-                        {/* 美金单价自动换算（用户红框标记：省略小数，自动取整） (2列) */}
-                        <div className="sm:col-span-2">
-                          <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">
-                            美金单价 (USD)
-                          </label>
-                          <div className="font-black text-emerald-700 text-sm py-0.5" title={`精确值: $${(rmbPrice / fxRate).toFixed(2)}`}>
-                            ${usdPrice} <span className="text-[10px] font-normal text-emerald-600">USD</span>
+                          {/* 美金单价自动换算 (2列)（省略小数，自动取整） */}
+                          <div className="sm:col-span-2">
+                            <label className="block text-[11px] text-slate-600 font-bold mb-1">
+                              美金单价 (USD)
+                            </label>
+                            <div className="font-black text-emerald-700 text-sm py-1" title={`精确值: $${(rmbPrice / fxRate).toFixed(2)}`}>
+                              ${usdPrice} <span className="text-[10px] font-normal text-emerald-600">USD</span>
+                            </div>
                           </div>
-                        </div>
 
-                        {/* 该商品小计 (3列)（美金小计自动取整） */}
-                        <div className="sm:col-span-3 text-right">
-                          <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">
-                            商品小计 (RMB / USD)
-                          </label>
-                          <div className="font-black text-slate-900 text-xs">
-                            ¥{rowSubtotalRmb.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          {/* 该商品小计 (3列)（美金小计自动取整） */}
+                          <div className="sm:col-span-3 text-right bg-white p-2.5 rounded-xl border-2 border-slate-200 shadow-2xs">
+                            <label className="block text-[10px] text-slate-400 font-bold mb-0.5">
+                              商品小计 (RMB / USD)
+                            </label>
+                            <div className="font-black text-slate-900 text-xs">
+                              ¥{rowSubtotalRmb.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </div>
+                            <div className="text-xs font-black text-emerald-600" title={`精确值: $${(rowSubtotalRmb / fxRate).toFixed(2)}`}>
+                              ${rowSubtotalUsd.toLocaleString('zh-CN')} USD
+                            </div>
                           </div>
-                          <div className="text-xs font-black text-emerald-600" title={`精确值: $${(rowSubtotalRmb / fxRate).toFixed(2)}`}>
-                            ${rowSubtotalUsd.toLocaleString('zh-CN')} USD
-                          </div>
+
                         </div>
                       </div>
                     </div>
