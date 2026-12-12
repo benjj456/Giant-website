@@ -81,6 +81,17 @@ export default function CustomerDrawer({
                   {customer.code}
                 </span>
               )}
+              {customer.category && (
+                <span className={`px-2 py-0.5 rounded text-xs font-bold border ${
+                  customer.category === 'POTENTIAL'
+                    ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                    : customer.category === 'BEN'
+                    ? 'bg-blue-100 text-blue-800 border-blue-200'
+                    : 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                }`}>
+                  {customer.category === 'POTENTIAL' ? '🌱 潜力未成交' : (customer.category === 'BEN' ? '👤 Ben的客户' : '🏢 其他老业务')}
+                </span>
+              )}
               <span className={`px-2 py-0.5 rounded text-xs font-bold border ${typeInfo.badge}`}>
                 {typeInfo.label}
               </span>

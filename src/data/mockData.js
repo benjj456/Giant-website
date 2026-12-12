@@ -1,7 +1,28 @@
 import benCustomers from './benCustomers.json';
+import jasCustomers from './jasCustomers.json';
 
-// 内置 88 位客户均为历史成交客户
-export const INITIAL_CUSTOMERS = benCustomers.map(c => ({ ...c, type: 'WON' }));
+// 三大分类列表定义
+export const LIST_CATEGORIES = {
+  ALL: { id: 'ALL', label: '全部客户', badge: 'bg-slate-100 text-slate-700 border-slate-300' },
+  POTENTIAL: { id: 'POTENTIAL', label: '潜力未成交客户', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  BEN: { id: 'BEN', label: 'Ben的客户', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+  OTHER_OLD: { id: 'OTHER_OLD', label: '其他业务的老客户', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+};
+
+// 内置客户名录：88 位 Ben 的客户 + 652 位其他业务老客户 (JAS移交)
+const benList = benCustomers.map(c => ({
+  ...c,
+  type: 'WON',
+  category: 'BEN' // 默认归属于 Ben的客户
+}));
+
+const jasList = jasCustomers.map(c => ({
+  ...c,
+  type: 'WON',
+  category: 'OTHER_OLD' // 归属于其他业务的老客户
+}));
+
+export const INITIAL_CUSTOMERS = [...benList, ...jasList];
 
 // 客户类型：WON=成交客户（已下单交付）/ POTENTIAL=潜力客户（未成交，跟进转化中）
 export const CUSTOMER_TYPE_CONFIG = {
@@ -9,7 +30,7 @@ export const CUSTOMER_TYPE_CONFIG = {
   POTENTIAL: { label: '潜力客户', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200', desc: '尚未成交的意向客户，按 S/A/B/C 分级推进转化' }
 };
 
-// 旧数据迁移与脏数据清洗：无 type 字段时按 分级/阶段 推断客户类型，同时移除未导入金额的虚假预置金额
+// 旧数据迁移与脏数据清洗：无 type 或 category 字段时智能推断归属
 export function migrateCustomerType(c) {
   if (!c) return c;
   let estimatedAmount = c.estimatedAmount;
@@ -25,7 +46,19 @@ export function migrateCustomerType(c) {
   const type = c.type === 'WON' || c.type === 'POTENTIAL' 
     ? c.type 
     : (isWon ? 'WON' : 'POTENTIAL');
-  return { ...c, estimatedAmount, type };
+
+  // 三大列表归属推断：POTENTIAL / BEN / OTHER_OLD
+  let category = c.category;
+  if (!category) {
+    if (type === 'POTENTIAL') {
+      category = 'POTENTIAL';
+    } else {
+      // 成交客户默认归属 Ben 的客户
+      category = 'BEN';
+    }
+  }
+
+  return { ...c, estimatedAmount, type, category };
 }
 
 // 待办事项改为纯自主新建，默认不预设任何系统自动生成的 mock 数据

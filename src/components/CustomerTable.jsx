@@ -23,13 +23,16 @@ import {
   Edit3,
   Trash2,
   Copy,
-  Check
+  Check,
+  Upload,
+  Users
 } from 'lucide-react';
-import { TIER_CONFIG, STAGE_CONFIG, CUSTOMER_TYPE_CONFIG, migrateCustomerType } from '../data/mockData';
+import { TIER_CONFIG, STAGE_CONFIG, CUSTOMER_TYPE_CONFIG, LIST_CATEGORIES, migrateCustomerType } from '../data/mockData';
 import { parseCountryInfo } from '../data/worldCountries';
 
 export default function CustomerTable({
   customers,
+  allCustomers = [],
   onSelectCustomer,
   onEditCustomer,
   onDeleteCustomer,
@@ -40,7 +43,10 @@ export default function CustomerTable({
   setFilterStage,
   filterType = 'ALL',
   setFilterType,
-  codePrefix = 'YXL'
+  activeListCategory = 'ALL',
+  setActiveListCategory,
+  codePrefix = 'YXL',
+  onOpenImportModal
 }) {
   const [sortBy, setSortBy] = useState('nextFollowUp'); // nextFollowUp, lastFollowUp, amount, code
   const [copiedKey, setCopiedKey] = useState(null);
@@ -77,16 +83,115 @@ export default function CustomerTable({
     return (a.nextFollowUp || '').localeCompare(b.nextFollowUp || '');
   });
 
+  // Calculate counts for each list category
+  const counts = {
+    ALL: allCustomers.length || customers.length,
+    POTENTIAL: (allCustomers.length ? allCustomers : customers).filter(c => migrateCustomerType(c).category === 'POTENTIAL').length,
+    BEN: (allCustomers.length ? allCustomers : customers).filter(c => migrateCustomerType(c).category === 'BEN').length,
+    OTHER_OLD: (allCustomers.length ? allCustomers : customers).filter(c => migrateCustomerType(c).category === 'OTHER_OLD').length
+  };
+
   return (
     <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
       
+      {/* Top 3 Lists Tabs & Excel Import Action Bar */}
+      <div className="p-3 bg-slate-100/90 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        {/* Three Category Lists Switcher */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <button
+            onClick={() => setActiveListCategory && setActiveListCategory('ALL')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeListCategory === 'ALL'
+                ? 'bg-white text-slate-800 shadow-xs border border-slate-300'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+            }`}
+          >
+            <span>全部客户</span>
+            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+              activeListCategory === 'ALL' ? 'bg-slate-200 text-slate-800' : 'bg-slate-200/60 text-slate-600'
+            }`}>
+              {counts.ALL}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveListCategory && setActiveListCategory('POTENTIAL')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeListCategory === 'POTENTIAL'
+                ? 'bg-indigo-600 text-white shadow-xs shadow-indigo-600/30'
+                : 'bg-white/80 hover:bg-indigo-50 text-indigo-700 border border-indigo-200'
+            }`}
+            title="查看未成交的商机与意向客户，按 S/A/B/C 分级推进"
+          >
+            <span>🌱 潜力未成交客户</span>
+            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+              activeListCategory === 'POTENTIAL' ? 'bg-indigo-500 text-white' : 'bg-indigo-100 text-indigo-800'
+            }`}>
+              {counts.POTENTIAL}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveListCategory && setActiveListCategory('BEN')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeListCategory === 'BEN'
+                ? 'bg-blue-600 text-white shadow-xs shadow-blue-600/30'
+                : 'bg-white/80 hover:bg-blue-50 text-blue-700 border border-blue-200'
+            }`}
+            title="查看 Ben 的成交客户档案"
+          >
+            <span>👤 Ben的客户</span>
+            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+              activeListCategory === 'BEN' ? 'bg-blue-500 text-white' : 'bg-blue-100 text-blue-800'
+            }`}>
+              {counts.BEN}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveListCategory && setActiveListCategory('OTHER_OLD')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeListCategory === 'OTHER_OLD'
+                ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/30'
+                : 'bg-white/80 hover:bg-emerald-50 text-emerald-700 border border-emerald-200'
+            }`}
+            title="查看其他业务的老客户档案"
+          >
+            <span>🏢 其他业务的老客户</span>
+            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+              activeListCategory === 'OTHER_OLD' ? 'bg-emerald-500 text-white' : 'bg-emerald-100 text-emerald-800'
+            }`}>
+              {counts.OTHER_OLD}
+            </span>
+          </button>
+        </div>
+
+        {/* Quick Excel Import Button Right on the Table Header */}
+        <div className="flex items-center gap-2 shrink-0">
+          {onOpenImportModal && (
+            <button
+              onClick={onOpenImportModal}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs shadow-emerald-600/30 transition-all"
+              title="点击导入客户 Excel 文档，系统自动智能识别邮箱、电话、姓名、公司及跟进情况等"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>导入客户 Excel 文档</span>
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Header & Filter Controls */}
-      <div className="p-4 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3 bg-slate-50/50">
+      <div className="p-3.5 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3 bg-white">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-5 rounded bg-blue-600"></div>
-          <h2 className="font-bold text-slate-800 text-sm">B2B 客户名录与商机池</h2>
+          <div className="w-1.5 h-4 rounded bg-blue-600"></div>
+          <h2 className="font-bold text-slate-800 text-xs">
+            {activeListCategory === 'POTENTIAL' ? '🌱 潜力未成交客户列表' :
+             activeListCategory === 'BEN' ? '👤 Ben的客户列表' :
+             activeListCategory === 'OTHER_OLD' ? '🏢 其他业务的老客户列表' : '全部客户与商机名录'}
+          </h2>
           <span className="text-xs text-slate-500 font-normal">
-            (共 <strong className="text-blue-600">{sortedCustomers.length}</strong> 家企业/客户档案)
+            (当前视图: <strong className="text-blue-600">{sortedCustomers.length}</strong> 家企业/客户)
           </span>
         </div>
 
@@ -98,7 +203,7 @@ export default function CustomerTable({
             <select
               value={filterType}
               onChange={(e) => setFilterType && setFilterType(e.target.value)}
-              className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
+              className="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
             >
               <option value="ALL">全部类型 (成交+潜力)</option>
               <option value="POTENTIAL">🌱 潜力客户（未成交）</option>
@@ -112,7 +217,7 @@ export default function CustomerTable({
             <select
               value={filterTier}
               onChange={(e) => setFilterTier(e.target.value)}
-              className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
+              className="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
             >
               <option value="ALL">全部等级 (S/A/B/C/成交)</option>
               <option value="S">🟣 S级 · 战略大客</option>
@@ -129,7 +234,7 @@ export default function CustomerTable({
             <select
               value={filterStage}
               onChange={(e) => setFilterStage(e.target.value)}
-              className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
+              className="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700 font-medium"
             >
               <option value="ALL">全部跟进阶段</option>
               <option value="线索初触达">线索初触达</option>
@@ -148,10 +253,10 @@ export default function CustomerTable({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700"
+              className="text-xs bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700"
             >
-              <option value="code">按客户编号 (YXL001~079)</option>
               <option value="nextFollowUp">按下次计划跟进时间</option>
+              <option value="code">按客户编号</option>
               <option value="amount">按金额 (从大到小)</option>
               <option value="lastFollowUp">按最近联系时间</option>
             </select>
@@ -159,7 +264,7 @@ export default function CustomerTable({
 
           <button
             onClick={onOpenNewCustomer}
-            className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>新增客户</span>
@@ -219,6 +324,18 @@ export default function CustomerTable({
                         <div>
                           <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5 flex-wrap">
                             <span>{c.name}</span>
+                            {/* 列表分类徽章 */}
+                            {cc.category && (
+                              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded border ${
+                                cc.category === 'POTENTIAL'
+                                  ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                                  : cc.category === 'BEN'
+                                  ? 'bg-blue-50 text-blue-700 border-blue-200'
+                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              }`}>
+                                {cc.category === 'POTENTIAL' ? '🌱 潜力' : (cc.category === 'BEN' ? '👤 Ben' : '🏢 其他老客')}
+                              </span>
+                            )}
                             <span className={`text-[10px] font-semibold px-1.5 py-0.2 rounded border ${typeInfo.badge}`}>
                               {typeInfo.label}
                             </span>

@@ -26,8 +26,8 @@ import { exportCustomersToExcel, exportTasksToExcel } from './utils/excelExport'
 import { fetchCloudData, pushCloudDataDebounced } from './utils/cloudSync';
 import { todayKey } from './utils/workbenchTools';
 
-const STORAGE_CUSTOMERS_KEY = 'b2b_sales_customers_v3';
-const STORAGE_TASKS_KEY = 'b2b_sales_tasks_v3';
+const STORAGE_CUSTOMERS_KEY = 'b2b_sales_customers_v4';
+const STORAGE_TASKS_KEY = 'b2b_sales_tasks_v4';
 const STORAGE_SETTINGS_KEY = 'b2b_sales_settings_v1';
 
 const DEFAULT_SETTINGS = {
@@ -59,6 +59,7 @@ export default function App() {
   const [filterTier, setFilterTier] = useState('ALL');
   const [filterStage, setFilterStage] = useState('ALL');
   const [filterType, setFilterType] = useState('ALL'); // ALL | WON | POTENTIAL
+  const [activeListCategory, setActiveListCategory] = useState('ALL'); // ALL | POTENTIAL | BEN | OTHER_OLD
 
   // Customer Data State (88 built-in authentic clients by default)
   const [customers, setCustomers] = useState(() => {
@@ -141,10 +142,16 @@ export default function App() {
       try {
         const cloudData = await fetchCloudData();
         if (isMounted && cloudData && cloudData.customers && cloudData.customers.length > 0) {
-          // If cloud has valid customer data, merge/load it
-          const migrated = cloudData.customers.map(migrateCustomerType);
-          setCustomers(migrated);
-          localStorage.setItem(STORAGE_CUSTOMERS_KEY, JSON.stringify(migrated));
+          // If cloud has valid customer data, merge with new initial customers (e.g. newly imported other old customers)
+          const cloudCodes = new Set(cloudData.customers.map(c => c.code).filter(Boolean));
+          const missingInitials = INITIAL_CUSTOMERS.filter(ic => ic.code && !cloudCodes.has(ic.code));
+          const merged = [...cloudData.customers.map(migrateCustomerType), ...missingInitials];
+          
+          setCustomers(merged);
+          localStorage.setItem(STORAGE_CUSTOMERS_KEY, JSON.stringify(merged));
+          if (missingInitials.length > 0) {
+            pushCloudDataDebounced(merged, cloudData.tasks || tasks, cloudData.settings || settings, setCloudSyncStatus);
+          }
           if (cloudData.tasks && Array.isArray(cloudData.tasks)) {
             const cleanedTasks = purgeMockTasks(cloudData.tasks);
             setTasks(cleanedTasks);
@@ -262,8 +269,12 @@ export default function App() {
     const matchTier = filterTier === 'ALL' || c.tier === filterTier;
     const matchStage = filterStage === 'ALL' || c.stage === filterStage;
     const matchType = filterType === 'ALL' || (migrateCustomerType(c).type === filterType);
+    
+    // 三大分类列表过滤 (全部 / 潜力未成交客户 / Ben的客户 / 其他业务的老客户)
+    const custCat = migrateCustomerType(c).category || 'BEN';
+    const matchListCategory = activeListCategory === 'ALL' || custCat === activeListCategory;
 
-    return matchQuery && matchTier && matchStage && matchType;
+    return matchQuery && matchTier && matchStage && matchType && matchListCategory;
   });
 
   // Handlers for Customer CRUD
@@ -467,6 +478,7 @@ export default function App() {
               <div className="xl:col-span-2 space-y-4">
                 <CustomerTable
                   customers={filteredCustomers}
+                  allCustomers={customers}
                   onSelectCustomer={(cust) => setSelectedDrawerCustomer(cust)}
                   onEditCustomer={handleEditCustomer}
                   onDeleteCustomer={handleDeleteCustomer}
@@ -480,6 +492,8 @@ export default function App() {
                   setFilterStage={setFilterStage}
                   filterType={filterType}
                   setFilterType={setFilterType}
+                  activeListCategory={activeListCategory}
+                  setActiveListCategory={setActiveListCategory}
                   codePrefix={settings.codePrefix}
                   searchQuery={searchQuery}
                   onOpenImportModal={() => setIsImportModalOpen(true)}
@@ -504,6 +518,7 @@ export default function App() {
           {activeTab === 'customers' && (
             <CustomerTable
               customers={filteredCustomers}
+              allCustomers={customers}
               onSelectCustomer={(cust) => setSelectedDrawerCustomer(cust)}
               onEditCustomer={handleEditCustomer}
               onDeleteCustomer={handleDeleteCustomer}
@@ -517,6 +532,8 @@ export default function App() {
               setFilterStage={setFilterStage}
               filterType={filterType}
               setFilterType={setFilterType}
+              activeListCategory={activeListCategory}
+              setActiveListCategory={setActiveListCategory}
               codePrefix={settings.codePrefix}
               searchQuery={searchQuery}
               onOpenImportModal={() => setIsImportModalOpen(true)}

@@ -26,6 +26,7 @@ export default function ImportExcelModal({
   const [parseResult, setParseResult] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [defaultTier, setDefaultTier] = useState('B'); // 未指定分级时默认 B 级（未成交重点客户），可按需切换
+  const [defaultCategory, setDefaultCategory] = useState('AUTO'); // AUTO=自动识别 | POTENTIAL=潜力未成交客户 | BEN=Ben的客户 | OTHER_OLD=其他业务的老客户
   const [importMode, setImportMode] = useState('APPEND'); // APPEND or REPLACE
   const fileInputRef = useRef(null);
 
@@ -72,13 +73,21 @@ export default function ImportExcelModal({
   const handleConfirmImport = () => {
     if (!parseResult || parseResult.customers.length === 0) return;
 
-    // 表格未指定分级时使用默认分级；已成交与未成交重点客户都保留各自阶段
+    // 表格未指定分级时使用默认分级；支持指定目标列表分类
     const finalCustomers = parseResult.customers.map((c) => {
       const finalTier = c.tier || defaultTier;
+      let finalCategory = c.category;
+      if (defaultCategory !== 'AUTO') {
+        finalCategory = defaultCategory;
+      } else if (!finalCategory) {
+        finalCategory = finalTier === 'WON' ? 'BEN' : 'POTENTIAL';
+      }
+
       return {
         ...c,
         tier: finalTier,
-        type: finalTier === 'WON' ? 'WON' : (c.type || 'POTENTIAL'),
+        category: finalCategory,
+        type: (finalCategory === 'POTENTIAL' && finalTier !== 'WON') ? 'POTENTIAL' : (finalTier === 'WON' ? 'WON' : (c.type || 'POTENTIAL')),
         stage: finalTier === 'WON' ? '已成交' : (c.stage || '需求确认')
       };
     });
@@ -180,7 +189,23 @@ export default function ImportExcelModal({
               </div>
 
               {/* Import Settings */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                <div>
+                  <label className="block text-slate-700 font-semibold mb-1">
+                    指定导入归属列表:
+                  </label>
+                  <select
+                    value={defaultCategory}
+                    onChange={(e) => setDefaultCategory(e.target.value)}
+                    className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white font-medium"
+                  >
+                    <option value="AUTO">✨ 自动按表格字段/工作表识别</option>
+                    <option value="POTENTIAL">🌱 潜力未成交客户</option>
+                    <option value="BEN">👤 Ben的客户</option>
+                    <option value="OTHER_OLD">🏢 其他业务的老客户</option>
+                  </select>
+                </div>
+
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">
                     默认客户分级（如表格未指定）:
@@ -190,8 +215,8 @@ export default function ImportExcelModal({
                     onChange={(e) => setDefaultTier(e.target.value)}
                     className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white font-medium"
                   >
-                    <option value="B">🟡 B级 · 积极推进（未成交重点客户，默认）</option>
-                    <option value="A">🔵 A级 · 重点签约（未成交高意向）</option>
+                    <option value="B">🟡 B级 · 积极推进（默认）</option>
+                    <option value="A">🔵 A级 · 重点签约</option>
                     <option value="WON">🟢 已成交老客户</option>
                     <option value="S">🟣 S级 · 战略大客户</option>
                     <option value="C">⚪ C级 · 潜在培育</option>
@@ -207,7 +232,7 @@ export default function ImportExcelModal({
                     onChange={(e) => setImportMode(e.target.value)}
                     className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white font-medium"
                   >
-                    <option value="APPEND">追加合并到现有客户库 (保留已有数据)</option>
+                    <option value="APPEND">追加合并到现有客户库 (保留已有)</option>
                     <option value="REPLACE">覆盖清空并以本次导入为主</option>
                   </select>
                 </div>

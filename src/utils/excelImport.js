@@ -54,48 +54,59 @@ export function parseCustomersExcel(file, codePrefix = 'YXL') {
             });
 
             // Map fields intelligently
-            const code = findFieldValue(rowObj, ['编号', '客户编号', '客户编码', '编码', 'Code', 'ID', 'No']) || '';
-            const name = findFieldValue(rowObj, ['姓名', '客户姓名', '客户', '联系人', 'Name', 'Contact']) || '';
-            if (!name && !code && !rowObj['公司名字'] && !rowObj['公司'] && !rowObj['企业/公司名称']) {
-              // skip empty row
-              continue;
-            }
-
-            const company = findFieldValue(rowObj, ['公司名字', '公司名', '公司', '企业名称', '企业/公司名称', 'Company']) || (name ? `${name} (个人/待补)` : '未知企业');
-            const country = findFieldValue(rowObj, ['国家', '国家/地区', '地区', 'Country']) || '';
-            const email = findFieldValue(rowObj, ['邮箱', '电子邮箱', 'Email', 'Mail']) || '';
-            const phone = findFieldValue(rowObj, ['whatsapp', 'WhatsApp', '微信', '电话', '联系电话', '手机', 'Phone', 'Tel', 'Wechat']) || '';
-            const wechat = findFieldValue(rowObj, ['微信', 'Wechat']) || '';
-            const productNeeds = findFieldValue(rowObj, ['采购产品', '需求产品', '产品', '需求产品/项目', '需求产品及规格', 'Product', 'Products']) || '待补充';
-            const rawAmount = findFieldValue(rowObj, ['采购金额', '金额', '预估金额', '商机预估', '预估金额(元)', '金额(元/USD)', 'Amount', 'Price']) || '';
+            const code = findFieldValue(rowObj, ['编号', '客户编号', '客户编码', '编码', 'Code', 'ID', 'No', '序号']) || '';
+            const name = findFieldValue(rowObj, ['姓名', '客户姓名', '客户名称', '客户', '联系人', '联系人姓名', 'Name', 'Contact', 'Buyer', '买家', '买家姓名']) || '';
+            const company = findFieldValue(rowObj, ['公司名字', '公司名', '公司', '企业名称', '企业', '企业/公司名称', 'Company', 'Company Name', '买家公司']) || (name ? `${name} (个人/待补)` : '未知企业');
+            const country = findFieldValue(rowObj, ['国家', '国家/地区', '地区', 'Country', 'Region', '国家地区', '国别']) || '';
+            const email = findFieldValue(rowObj, ['邮箱', '电子邮箱', 'Email', 'Mail', 'E-mail', '客户邮箱', '联系邮箱']) || '';
+            const phone = findFieldValue(rowObj, ['whatsapp', 'WhatsApp', '微信', '电话', '联系电话', '手机', 'Phone', 'Tel', 'Wechat', 'Mobile', '联系方式', '客户电话']) || '';
+            const wechat = findFieldValue(rowObj, ['微信', 'Wechat', 'WeChat ID', '微信号']) || '';
+            const productNeeds = findFieldValue(rowObj, ['采购产品', '需求产品', '产品', '需求产品/项目', '需求产品及规格', 'Product', 'Products', '询盘产品', '意向产品', '规格']) || '待补充';
+            const rawAmount = findFieldValue(rowObj, ['采购金额', '金额', '预估金额', '商机预估', '预估金额(元)', '金额(元/USD)', 'Amount', 'Price', '成交金额', '订单金额', '报价金额']) || '';
             
-            // Clean amount
-            let estimatedAmount = '';
-            if (rawAmount) {
-              const numMatch = rawAmount.replace(/,/g, '').match(/\d+(\.\d+)?/);
-              if (numMatch) {
-                estimatedAmount = Number(numMatch[0]);
-              }
-            }
-
-            const rawNotes = findFieldValue(rowObj, ['备注', '核心备注', '核心备注/业务要点', '核心备注/成交原因', 'Notes']) || '';
-            const reason = findFieldValue(rowObj, ['成交原因', '成交要点', 'Reason']) || '';
-            const rawTier = findFieldValue(rowObj, ['客户分级', '等级', '分级', 'Tier']) || '';
-            const rawStage = findFieldValue(rowObj, ['当前跟进阶段', '阶段', '跟进阶段', 'Stage']) || '';
-            const rawType = findFieldValue(rowObj, ['客户类型', '类型', 'Type']) || '';
+            // 跟进情况 / 沟通纪要识别
+            const followUpLog = findFieldValue(rowObj, ['跟进情况', '跟进记录', '沟通记录', '跟进纪要', '最新进展', '跟进进展', '沟通进展', 'Follow Up', 'Follow-up', 'Follow-up Notes', 'Progress']) || '';
+            const rawNotes = findFieldValue(rowObj, ['备注', '核心备注', '核心备注/业务要点', '核心备注/成交原因', 'Notes', '业务备注', '客户痛点', '需求细节']) || '';
+            const reason = findFieldValue(rowObj, ['成交原因', '成交要点', 'Reason', '赢单原因']) || '';
+            const rawTier = findFieldValue(rowObj, ['客户分级', '等级', '分级', 'Tier', 'Level']) || '';
+            const rawStage = findFieldValue(rowObj, ['当前跟进阶段', '阶段', '跟进阶段', 'Stage', '状态']) || '';
+            const rawType = findFieldValue(rowObj, ['客户类型', '类型', 'Type', '列表', '所属列表', '分组']) || '';
+            const rawCategory = findFieldValue(rowObj, ['所属列表', '列表分类', '分类', '客户归属', '业务分类', 'Category']) || '';
 
             // 默认分级与阶段：按工作表名称语义识别，未成交客户不会被打成"成交"
             let tier = 'B';
             let stage = '需求确认';
             let custType = 'POTENTIAL';
+            let category = 'POTENTIAL';
 
-            if (sheetName.includes('成交') || /won|closed/i.test(sheetName)) {
+            // 识别所属列表分类：POTENTIAL (潜力未成交客户) / BEN (Ben的客户) / OTHER_OLD (其他业务的老客户)
+            if (rawCategory) {
+              if (/ben|本/i.test(rawCategory)) {
+                category = 'BEN';
+                custType = 'WON';
+              } else if (/其他|老客|老业务|other/i.test(rawCategory)) {
+                category = 'OTHER_OLD';
+                custType = 'WON';
+              } else if (/潜力|未成交|意向|商机/i.test(rawCategory)) {
+                category = 'POTENTIAL';
+                custType = 'POTENTIAL';
+              }
+            } else if (sheetName.includes('Ben') || sheetName.includes('ben')) {
+              category = 'BEN';
+              custType = 'WON';
+            } else if (sheetName.includes('其他') || sheetName.includes('老客')) {
+              category = 'OTHER_OLD';
+              custType = 'WON';
+            } else if (sheetName.includes('成交') || /won|closed/i.test(sheetName)) {
+              category = 'BEN';
               tier = 'WON';
               stage = '已成交';
               custType = 'WON';
-            } else if (sheetName.includes('重点') || sheetName.includes('商机') || /key|opportunity|inquiry|询盘/i.test(sheetName)) {
+            } else if (sheetName.includes('重点') || sheetName.includes('商机') || /key|opportunity|inquiry|询盘|潜力/i.test(sheetName)) {
+              category = 'POTENTIAL';
               tier = 'A';
               stage = '商务谈判';
+              custType = 'POTENTIAL';
             }
 
             if (rawType) {
@@ -103,8 +114,10 @@ export function parseCustomersExcel(file, codePrefix = 'YXL') {
                 custType = 'WON';
                 tier = 'WON';
                 stage = '已成交';
+                if (category === 'POTENTIAL') category = 'BEN';
               } else if (/潜力|意向|未成交|POTENTIAL/i.test(rawType)) {
                 custType = 'POTENTIAL';
+                category = 'POTENTIAL';
               }
             }
 
@@ -137,20 +150,39 @@ export function parseCustomersExcel(file, codePrefix = 'YXL') {
             if (country) notesArr.push(`【国家/地区】${country}`);
             if (code) notesArr.push(`【客户编号】${code}`);
             if (wechat && wechat !== phone) notesArr.push(`【微信号】${wechat}`);
+            if (followUpLog) notesArr.push(`【历史跟进记录】${followUpLog}`);
             if (reason) notesArr.push(`【成交原因】${reason}`);
             if (rawNotes) notesArr.push(`【业务备注】${rawNotes}`);
 
             const combinedNotes = notesArr.join('\n');
             const displayCode = code || `${codePrefix}${String(allParsedCustomers.length + 1).padStart(3, '0')}`;
 
-              allParsedCustomers.push({
-                id: `cust-imp-${displayCode}-${Date.now()}-${r}`,
-                code: displayCode,
-                name: name || company || `客户 ${displayCode}`,
-                company: company,
-                country: country,
-                type: custType,
-                tier: tier,
+            // Build initial follow-up logs
+            const initialLogs = [];
+            if (followUpLog) {
+              initialLogs.push({
+                id: `log-imp-followup-${Date.now()}-${r}`,
+                date: new Date().toLocaleString('zh-CN'),
+                content: `【Excel导入跟进情况】${followUpLog}`
+              });
+            }
+            initialLogs.push({
+              id: `log-imp-${Date.now()}-${r}`,
+              date: new Date().toLocaleString('zh-CN'),
+              content: tier === 'WON'
+                ? `从Excel台账[${sheetName}]导入成交客户档案。已购产品：${productNeeds}${rawAmount ? `，成交金额：${rawAmount}` : ''}${reason ? `。成交原因：${reason}` : ''}`
+                : `从Excel台账[${sheetName}]导入未成交重点客户档案。需求产品：${productNeeds}${rawAmount ? `，预估金额：${rawAmount}` : ''}。当前阶段：${stage}`
+            });
+
+            allParsedCustomers.push({
+              id: `cust-imp-${displayCode}-${Date.now()}-${r}`,
+              code: displayCode,
+              name: name || company || `客户 ${displayCode}`,
+              company: company,
+              country: country,
+              category: category,
+              type: custType,
+              tier: tier,
               phone: phone,
               email: email,
               productNeeds: productNeeds,
@@ -160,15 +192,7 @@ export function parseCustomersExcel(file, codePrefix = 'YXL') {
               nextFollowUp: dateKey(new Date(Date.now() + 7 * 86400000)),
               notes: combinedNotes,
               sourceSheet: sheetName,
-              logs: [
-                {
-                  id: `log-imp-${Date.now()}-${r}`,
-                  date: new Date().toLocaleString('zh-CN'),
-                  content: tier === 'WON'
-                    ? `从Excel台账[${sheetName}]导入成交客户档案。已购产品：${productNeeds}${rawAmount ? `，成交金额：${rawAmount}` : ''}${reason ? `。成交原因：${reason}` : ''}`
-                    : `从Excel台账[${sheetName}]导入未成交重点客户档案。需求产品：${productNeeds}${rawAmount ? `，预估金额：${rawAmount}` : ''}。当前阶段：${stage}`
-                }
-              ]
+              logs: initialLogs
             });
           }
         });

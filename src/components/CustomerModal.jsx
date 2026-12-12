@@ -62,6 +62,7 @@ export default function CustomerModal({
         name: initialData.name || '',
         company: initialData.company || '',
         country: initialData.country || '',
+        category: initialData.category || (inferredType === 'POTENTIAL' ? 'POTENTIAL' : 'BEN'),
         type: inferredType,
         tier: initialData.tier || (inferredType === 'WON' ? 'WON' : 'A'),
         productNeeds: initialData.productNeeds || '',
@@ -78,6 +79,7 @@ export default function CustomerModal({
         name: '',
         company: '',
         country: '',
+        category: 'POTENTIAL',
         type: 'POTENTIAL',
         tier: 'A',
         productNeeds: '',
@@ -94,11 +96,13 @@ export default function CustomerModal({
   // 客户类型切换：成交客户锁定分级=WON、阶段=已成交；潜力客户恢复 S/A/B/C 分级
   const handleTypeChange = (newType) => {
     if (newType === 'WON') {
-      setFormData({ ...formData, type: newType, tier: 'WON', stage: '已成交' });
+      const newCat = formData.category === 'POTENTIAL' ? 'BEN' : formData.category;
+      setFormData({ ...formData, type: newType, category: newCat, tier: 'WON', stage: '已成交' });
     } else {
       setFormData({
         ...formData,
         type: newType,
+        category: 'POTENTIAL',
         tier: formData.tier === 'WON' ? 'B' : formData.tier,
         stage: formData.stage === '已成交' ? '需求确认' : formData.stage
       });
@@ -141,44 +145,103 @@ export default function CustomerModal({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           
-          {/* Row 0: Customer Type (WON / POTENTIAL) */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              客户类型 <span className="text-rose-500">*</span>
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleTypeChange('POTENTIAL')}
-                className={`p-2.5 rounded-lg border text-left transition-all ${
-                  !isWon
-                    ? 'border-indigo-400 bg-indigo-50 ring-2 ring-indigo-500/20'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <span className={`block text-xs font-bold ${!isWon ? 'text-indigo-800' : 'text-slate-700'}`}>
-                  🌱 潜力客户（未成交）
-                </span>
-                <span className="block text-[10px] text-slate-500 mt-0.5">
-                  意向/跟进中的商机客户，按 S/A/B/C 分级推进转化
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleTypeChange('WON')}
-                className={`p-2.5 rounded-lg border text-left transition-all ${
-                  isWon
-                    ? 'border-emerald-400 bg-emerald-50 ring-2 ring-emerald-500/20'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <span className={`block text-xs font-bold ${isWon ? 'text-emerald-800' : 'text-slate-700'}`}>
-                  🟢 成交客户（已下单）
-                </span>
-                <span className="block text-[10px] text-slate-500 mt-0.5">
-                  已成交交付的老客户，重点做客情维护与复购
-                </span>
-              </button>
+          {/* Row 0: Customer Type & List Category */}
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                客户类型 <span className="text-rose-500">*</span>
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleTypeChange('POTENTIAL')}
+                  className={`p-2.5 rounded-lg border text-left transition-all ${
+                    !isWon
+                      ? 'border-indigo-400 bg-indigo-50 ring-2 ring-indigo-500/20'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <span className={`block text-xs font-bold ${!isWon ? 'text-indigo-800' : 'text-slate-700'}`}>
+                    🌱 潜力客户（未成交）
+                  </span>
+                  <span className="block text-[10px] text-slate-500 mt-0.5">
+                    意向/跟进中的商机客户，按 S/A/B/C 分级推进转化
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTypeChange('WON')}
+                  className={`p-2.5 rounded-lg border text-left transition-all ${
+                    isWon
+                      ? 'border-emerald-400 bg-emerald-50 ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <span className={`block text-xs font-bold ${isWon ? 'text-emerald-800' : 'text-slate-700'}`}>
+                    🟢 成交客户（已下单）
+                  </span>
+                  <span className="block text-[10px] text-slate-500 mt-0.5">
+                    已成交交付的老客户，重点做客情维护与复购
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* 所属列表归属选择 */}
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <label className="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
+                <span>所属列表分类（用于首页三大列表区分）</span>
+                <span className="text-[10px] font-normal text-slate-500">决定客户显示在哪个专属列表</span>
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                <label className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer transition-all ${
+                  formData.category === 'POTENTIAL'
+                    ? 'bg-indigo-50 border-indigo-400 text-indigo-900 font-bold'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                }`}>
+                  <input
+                    type="radio"
+                    name="category"
+                    value="POTENTIAL"
+                    checked={formData.category === 'POTENTIAL'}
+                    onChange={() => setFormData({ ...formData, category: 'POTENTIAL', type: 'POTENTIAL', tier: formData.tier === 'WON' ? 'B' : formData.tier })}
+                    className="text-indigo-600 focus:ring-indigo-500"
+                  />
+                  <span className="text-xs">🌱 潜力未成交客户</span>
+                </label>
+
+                <label className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer transition-all ${
+                  formData.category === 'BEN'
+                    ? 'bg-blue-50 border-blue-400 text-blue-900 font-bold'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                }`}>
+                  <input
+                    type="radio"
+                    name="category"
+                    value="BEN"
+                    checked={formData.category === 'BEN'}
+                    onChange={() => setFormData({ ...formData, category: 'BEN' })}
+                    className="text-blue-600 focus:ring-blue-500"
+                  />
+                  <span className="text-xs">👤 Ben的客户</span>
+                </label>
+
+                <label className={`flex items-center gap-2 p-2 rounded-lg border cursor-pointer transition-all ${
+                  formData.category === 'OTHER_OLD'
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                }`}>
+                  <input
+                    type="radio"
+                    name="category"
+                    value="OTHER_OLD"
+                    checked={formData.category === 'OTHER_OLD'}
+                    onChange={() => setFormData({ ...formData, category: 'OTHER_OLD' })}
+                    className="text-emerald-600 focus:ring-emerald-500"
+                  />
+                  <span className="text-xs">🏢 其他业务的老客户</span>
+                </label>
+              </div>
             </div>
           </div>
 
