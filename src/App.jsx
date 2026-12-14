@@ -46,7 +46,7 @@ const DEFAULT_SETTINGS = {
   productCategories: ''
 };
 
-// 过滤掉历史遗留的系统自动生成 mock 待办，待办事项全部改为用户自主新建
+// 过滤掉历史遗留的系统自动生成 mock 待办，并严格清洗任务标题防止对象传入导致 React #31 崩溃
 const MOCK_TASK_TITLES = new Set([
   '回访重点客户，跟进测样反馈与批量采购计划',
   '向意向客户推送最新产品目录与报价',
@@ -56,9 +56,35 @@ const MOCK_TASK_TITLES = new Set([
 ]);
 const MOCK_TASK_IDS = new Set(['task-1', 'task-2', 'task-3', 'task-4', 'task-5']);
 
-function purgeMockTasks(list) {
+function cleanAndSanitizeTasks(list) {
   if (!Array.isArray(list)) return [];
-  return list.filter(t => t && !MOCK_TASK_TITLES.has(t.title) && !MOCK_TASK_IDS.has(t.id));
+  return list.map(t => {
+    if (!t || typeof t !== 'object') return null;
+    let title = t.title;
+    let customerId = t.customerId;
+    let customerName = t.customerName;
+
+    // 自我修复：如果历史坏数据将客户对象误存为 title，自动提取还原为合法字符串
+    if (typeof title === 'object' && title !== null) {
+      customerId = customerId || title.id;
+      customerName = customerName || title.name || title.company;
+      title = `跟进客户【${customerName || '重点客户'}】：推进商机与采购需求`;
+    } else if (typeof title !== 'string') {
+      title = String(title || '推进客户跟进');
+    }
+
+    // 过滤遗留 mock 示例
+    if (MOCK_TASK_TITLES.has(title) || MOCK_TASK_IDS.has(t.id)) {
+      return null;
+    }
+
+    return {
+      ...t,
+      title,
+      customerId: customerId || null,
+      customerName: customerName || null
+    };
+  }).filter(Boolean);
 }
 
 export default function App() {
@@ -84,14 +110,14 @@ export default function App() {
     return INITIAL_CUSTOMERS;
   });
 
-  // Tasks State
+  // Tasks State（加载时自动进行深度数据清洗与自我修复）
   const [tasks, setTasks] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_TASKS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          const cleaned = purgeMockTasks(parsed);
+          const cleaned = cleanAndSanitizeTasks(parsed);
           localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(cleaned));
           return cleaned;
         }
@@ -162,11 +188,11 @@ export default function App() {
             pushCloudDataDebounced(merged, cloudData.tasks || tasks, cloudData.settings || settings, setCloudSyncStatus);
           }
           if (cloudData.tasks && Array.isArray(cloudData.tasks)) {
-            const cleanedTasks = purgeMockTasks(cloudData.tasks);
+            const cleanedTasks = cleanAndSanitizeTasks(cloudData.tasks);
             setTasks(cleanedTasks);
             localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(cleanedTasks));
-            if (cleanedTasks.length !== cloudData.tasks.length) {
-              pushCloudDataDebounced(migrated, cleanedTasks, cloudData.settings || settings, setCloudSyncStatus);
+            if (cleanedTasks.length !== cloudData.tasks.length || JSON.stringify(cleanedTasks) !== JSON.stringify(cloudData.tasks)) {
+              pushCloudDataDebounced(merged, cleanedTasks, cloudData.settings || settings, setCloudSyncStatus);
             }
           }
           if (cloudData.settings && typeof cloudData.settings === 'object') {
@@ -234,7 +260,11 @@ export default function App() {
       const cloudData = await fetchCloudData();
       if (cloudData && cloudData.customers && cloudData.customers.length > 0) {
         setCustomers(cloudData.customers.map(migrateCustomerType));
-        if (cloudData.tasks) setTasks(cloudData.tasks);
+        if (cloudData.tasks && Array.isArray(cloudData.tasks)) {
+          const cleaned = cleanAndSanitizeTasks(cloudData.tasks);
+          setTasks(cleaned);
+          localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(cleaned));
+        }
         if (cloudData.settings && typeof cloudData.settings === 'object') {
           setSettings(prev => ({ ...prev, ...cloudData.settings }));
         }
@@ -350,19 +380,32 @@ export default function App() {
   };
 
   // Quick Add Task from Customer Drawer or Dormant Alert
-  const handleQuickAddTask = (title, customerId, customerName, dueDate = todayKey(), priority = 'urgent') => {
+  const handleQuickAddTask = (titleOrCustomer, customerId, customerName, dueDate = todayKey(), priority = 'urgent') => {
+    let finalTitle = titleOrCustomer;
+    let finalCustomerId = customerId;
+    let finalCustomerName = customerName;
+
+    // 严密防错：如果传入的是客户对象 (c)
+    if (typeof titleOrCustomer === 'object' && titleOrCustomer !== null) {
+      finalCustomerId = titleOrCustomer.id || customerId;
+      finalCustomerName = titleOrCustomer.name || titleOrCustomer.company || customerName;
+      finalTitle = `跟进客户【${finalCustomerName || '重点客户'}】：推进商机与采购需求`;
+    } else if (typeof titleOrCustomer !== 'string') {
+      finalTitle = String(titleOrCustomer || '推进客户跟进');
+    }
+
     const newTask = {
       id: `task-${Date.now()}`,
-      title,
+      title: finalTitle,
       priority,
-      customerId,
-      customerName,
+      customerId: finalCustomerId || null,
+      customerName: finalCustomerName || null,
       dueDate,
       dueTime: '14:00',
       completed: false,
       category: '客户推进'
     };
-    setTasks(prev => [newTask, ...prev]);
+    setTasks(prev => cleanAndSanitizeTasks([newTask, ...prev]));
     showToast('已创建关联待办任务');
   };
 

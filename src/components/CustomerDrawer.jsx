@@ -252,7 +252,11 @@ export default function CustomerDrawer({
           {/* Quick Actions */}
           <div className="flex gap-2">
             <button
-              onClick={() => onQuickAddTask(customer)}
+              onClick={() => onQuickAddTask(
+                `跟进客户【${customer.name || customer.company || '重点客户'}】：推进商机与采购需求`,
+                customer.id,
+                customer.name || customer.company
+              )}
               className="flex-1 py-2 px-3 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 flex items-center justify-center gap-1.5 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />

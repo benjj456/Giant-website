@@ -7,6 +7,41 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <title>B2B销售协同工作台 - 客户跟进与商机管理系统</title>
+    <script>
+      // 顶层全局自愈清洗脚本：在 React 挂载前执行，100% 防止 localStorage 脏数据引发崩溃
+      (function() {
+        try {
+          var rawTasks = localStorage.getItem('b2b_sales_tasks_v4');
+          if (rawTasks) {
+            var tasks = JSON.parse(rawTasks);
+            if (Array.isArray(tasks)) {
+              var modified = false;
+              var cleanList = [];
+              for (var i = 0; i < tasks.length; i++) {
+                var t = tasks[i];
+                if (!t || typeof t !== 'object') continue;
+                if (typeof t.title === 'object' && t.title !== null) {
+                  modified = true;
+                  var cName = t.title.name || t.title.company || '重点客户';
+                  t.customerId = t.customerId || t.title.id;
+                  t.customerName = t.customerName || cName;
+                  t.title = '跟进客户【' + cName + '】：推进商机与采购需求';
+                } else if (typeof t.title !== 'string') {
+                  modified = true;
+                  t.title = String(t.title || '推进客户跟进');
+                }
+                cleanList.push(t);
+              }
+              if (modified) {
+                localStorage.setItem('b2b_sales_tasks_v4', JSON.stringify(cleanList));
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('Auto-healing notice:', e);
+        }
+      })();
+    </script>
     <style>
       /* 首屏极速纯 CSS 样式，无需等待任何外部 JS/CSS 下载即可立刻呈现 */
       * { box-sizing: border-box; margin: 0; padding: 0; }

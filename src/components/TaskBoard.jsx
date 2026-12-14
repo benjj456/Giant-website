@@ -276,7 +276,7 @@ export default function TaskBoard({
                   <div className="flex-1 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className={`text-xs font-medium ${t.completed ? 'line-through text-slate-400' : 'text-slate-800'}`}>
-                        {t.title}
+                        {typeof t.title === 'object' && t.title !== null ? (t.title.name || t.title.company || '推进客户跟进') : String(t.title || '')}
                       </span>
                       <span className={`px-2 py-0.2 rounded text-[10px] font-semibold border ${pInfo.badge}`}>
                         {pInfo.label}

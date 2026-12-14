@@ -111,7 +111,11 @@ export default function DormantAlerts({
 
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => onQuickAddTask(c)}
+                      onClick={() => onQuickAddTask(
+                        `唤醒沉睡客户【${c.name || c.company || '客户'}】：推进再次询价与样机复购`,
+                        c.id,
+                        c.name || c.company
+                      )}
                       className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 font-medium text-[11px] flex items-center gap-1 transition-colors"
                       title="快速加入今日待办"
                     >
