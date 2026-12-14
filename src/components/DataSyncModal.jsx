@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { 
   X, 
   RefreshCw, 
@@ -10,9 +10,18 @@ import {
   CheckCircle, 
   AlertCircle, 
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  GitBranch,
+  GitCommit,
+  Key,
+  Check,
+  ExternalLink
 } from 'lucide-react';
 import { exportDataBackup } from '../utils/excelExport';
+
+const GITHUB_TOKEN_STORAGE_KEY = 'yxl_github_sync_token_v1';
+const DEFAULT_REPO = 'benjj456/Giant-website';
+const BACKUP_FILE_PATH = 'data/workbench_sync_data.json';
 
 export default function DataSyncModal({
   isOpen,
@@ -23,9 +32,138 @@ export default function DataSyncModal({
   onResetToBuiltin
 }) {
   const [syncStatus, setSyncStatus] = useState('');
+  const [isGithubSyncing, setIsGithubSyncing] = useState(false);
+  const [githubToken, setGithubToken] = useState(() => {
+    return localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '';
+  });
+  const [showTokenInput, setShowTokenInput] = useState(false);
   const fileInputRef = useRef(null);
 
   if (!isOpen) return null;
+
+  const handleSaveGithubToken = (val) => {
+    setGithubToken(val);
+    localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, val.trim());
+  };
+
+  // 同步数据至 GitHub 仓库
+  const handleSyncToGithub = async () => {
+    if (!githubToken.trim()) {
+      setShowTokenInput(true);
+      setSyncStatus('⚠️ 请先填入您的 GitHub Personal Access Token (PAT) 即可完成手机/电脑直连推送！');
+      return;
+    }
+
+    setIsGithubSyncing(true);
+    setSyncStatus('正在将工作台数据同步提交至 GitHub 仓库...');
+
+    try {
+      // 1. 获取产品知识库与设置等完整状态
+      let pkData = [];
+      try {
+        const pkRaw = localStorage.getItem('yxl_product_knowledge_hub_v1');
+        if (pkRaw) pkData = JSON.parse(pkRaw);
+      } catch (e) {}
+
+      const backupPayload = {
+        version: '2.5',
+        updatedAt: new Date().toISOString(),
+        device: navigator.userAgent.includes('Mobile') ? 'Mobile Phone' : 'Desktop Browser',
+        customersCount: (customers || []).length,
+        tasksCount: (tasks || []).length,
+        customers,
+        tasks,
+        productKnowledge: pkData
+      };
+
+      const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(backupPayload, null, 2))));
+
+      // 2. 先获取旧文件的 SHA（如果存在）
+      let fileSha = null;
+      try {
+        const getRes = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}/contents/${BACKUP_FILE_PATH}`, {
+          headers: {
+            'Authorization': `Bearer ${githubToken.trim()}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+        if (getRes.ok) {
+          const getJson = await getRes.json();
+          fileSha = getJson.sha;
+        }
+      } catch (e) {
+        console.warn('Check existing sha notice:', e);
+      }
+
+      // 3. PUT 更新文件
+      const putBody = {
+        message: `chore(data): auto-sync workbench data from ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'PC'} [${new Date().toLocaleString('zh-CN')}]`,
+        content: contentBase64,
+        branch: 'main',
+        ...(fileSha ? { sha: fileSha } : {})
+      };
+
+      const putRes = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}/contents/${BACKUP_FILE_PATH}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${githubToken.trim()}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        body: JSON.stringify(putBody)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json();
+        throw new Error(errData.message || 'GitHub API 响应错误');
+      }
+
+      setSyncStatus(`🎉 成功！最新数据已作为 commit 提交并同步至 GitHub 仓库 (${DEFAULT_REPO}) 的 main 分支！`);
+    } catch (err) {
+      console.error('GitHub sync error:', err);
+      setSyncStatus(`❌ 同步到 GitHub 遇到问题: ${err.message}。请检查 Token 权限或网络。`);
+    } finally {
+      setIsGithubSyncing(false);
+    }
+  };
+
+  // 从 GitHub 仓库拉取恢复最新数据
+  const handlePullFromGithub = async () => {
+    setIsGithubSyncing(true);
+    setSyncStatus('正在从 GitHub 仓库拉取最新备份数据...');
+    try {
+      const headers = { 'Accept': 'application/vnd.github.v3+json' };
+      if (githubToken.trim()) {
+        headers['Authorization'] = `Bearer ${githubToken.trim()}`;
+      }
+
+      const res = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}/contents/${BACKUP_FILE_PATH}?ref=main`, {
+        headers
+      });
+
+      if (!res.ok) {
+        throw new Error('未在仓库中找到备份文件或访问受限');
+      }
+
+      const data = await res.json();
+      const decodedJsonStr = decodeURIComponent(escape(atob(data.content)));
+      const parsed = JSON.parse(decodedJsonStr);
+
+      if (parsed.customers && Array.isArray(parsed.customers)) {
+        onRestoreBackup(parsed.customers, parsed.tasks || []);
+        if (parsed.productKnowledge && Array.isArray(parsed.productKnowledge)) {
+          localStorage.setItem('yxl_product_knowledge_hub_v1', JSON.stringify(parsed.productKnowledge));
+        }
+        setSyncStatus(`🎉 成功从 GitHub 拉取恢复 ${parsed.customers.length} 位客户及知识库数据！`);
+      } else {
+        throw new Error('备份文件数据格式不完整');
+      }
+    } catch (err) {
+      setSyncStatus(`❌ 从 GitHub 拉取失败: ${err.message}`);
+    } finally {
+      setIsGithubSyncing(false);
+    }
+  };
 
   const handleExportBackup = () => {
     exportDataBackup(customers, tasks);
@@ -140,6 +278,85 @@ export default function DataSyncModal({
               </button>
             </div>
 
+          </div>
+
+          {/* GitHub 专属自动同步与备份板块 */}
+          <div className="p-4 border border-slate-800/20 bg-slate-900 rounded-2xl text-slate-200 space-y-3 shadow-md">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 bg-slate-800 rounded-lg text-white">
+                  <GitBranch className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-xs flex items-center gap-1.5">
+                    <span>GitHub 仓库云端双向备份</span>
+                    <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
+                      main 分支
+                    </span>
+                  </h4>
+                  <p className="text-[11px] text-slate-400">
+                    仓库目标：<span className="font-mono text-slate-300">benjj456/Giant-website</span>
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setShowTokenInput(!showTokenInput)}
+                className="text-[11px] text-indigo-300 hover:text-white underline flex items-center gap-1"
+              >
+                <Key className="w-3 h-3" />
+                <span>{showTokenInput ? '收起配置' : '配置 Token'}</span>
+              </button>
+            </div>
+
+            {/* Token 配置表单 */}
+            {showTokenInput && (
+              <div className="p-3 bg-slate-800/80 rounded-xl space-y-2 text-[11px] border border-slate-700">
+                <div className="flex items-center justify-between text-slate-300">
+                  <span>GitHub Personal Access Token (PAT)</span>
+                  <a
+                    href="https://github.com/settings/tokens/new?scopes=repo"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-indigo-400 hover:underline flex items-center gap-0.5"
+                  >
+                    <span>获取 Token</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+                <input
+                  type="password"
+                  value={githubToken}
+                  onChange={(e) => handleSaveGithubToken(e.target.value)}
+                  placeholder="ghp_xxxxxxxxxxxx (需包含 repo 读写权限)"
+                  className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-indigo-400"
+                />
+                <p className="text-[10px] text-slate-400">
+                  💡 Token 安全保存在您当前设备的浏览器本地，绝不经过第三方服务器，手机与电脑均可配置独立直连。
+                </p>
+              </div>
+            )}
+
+            {/* GitHub 备份与拉取按钮 */}
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                onClick={handleSyncToGithub}
+                disabled={isGithubSyncing}
+                className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <GitCommit className="w-3.5 h-3.5" />
+                <span>{isGithubSyncing ? '正在提交...' : '同步至 GitHub'}</span>
+              </button>
+
+              <button
+                onClick={handlePullFromGithub}
+                disabled={isGithubSyncing}
+                className="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white font-bold transition-all flex items-center justify-center gap-1.5 border border-slate-700 shadow-sm"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>从 GitHub 恢复</span>
+              </button>
+            </div>
           </div>
 
           {/* Quick Option: Reload Builtin 88 Clients */}

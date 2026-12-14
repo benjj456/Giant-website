@@ -18,7 +18,10 @@ import {
   HelpCircle,
   Eye,
   X,
-  ExternalLink
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 
@@ -138,6 +141,21 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
 
+  // 型号信息编辑弹窗状态（可修改型号名称、编号、分类）
+  const [isProductModelModalOpen, setIsProductModelModalOpen] = useState(false);
+  const [editingProductModel, setEditingProductModel] = useState({
+    id: null,
+    model: '',
+    name: '',
+    category: '通用配件'
+  });
+
+  // 照片全屏画廊查看与下载弹窗状态
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(null);
+
+  // 文件/说明书在线预览弹窗状态
+  const [activePreviewDoc, setActivePreviewDoc] = useState(null);
+
   // Quick Add Item Modals inside active product
   const [newPointText, setNewPointText] = useState('');
   const [newFaqQ, setNewFaqQ] = useState('');
@@ -176,72 +194,72 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  // Handle Image Upload (Local Base64 for instant preview & persistence)
-  const handleImageUpload = (e) => {
+  // Handle Image Upload - 采用 Promise.all 完美支持一次并发批量上传多张照片
+  const handleImageUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length || !activeProduct) return;
 
-    files.forEach(file => {
-      if (!file.type.startsWith('image/')) {
-        alert('仅支持上传图片格式（JPG/PNG/WEBP）！');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        const base64 = evt.target.result;
-        const newImg = {
-          id: 'img-' + Date.now() + Math.random().toString(36).substring(2, 6),
-          name: file.name,
-          url: base64,
-          uploadedAt: new Date().toLocaleDateString('zh-CN')
-        };
+    const validFiles = files.filter(f => f.type.startsWith('image/'));
+    if (!validFiles.length) {
+      alert('仅支持上传图片格式（JPG / PNG / WEBP）！');
+      return;
+    }
 
-        const updated = knowledgeList.map(p => {
-          if (p.id === activeProduct.id) {
-            return {
-              ...p,
-              images: [...(p.images || []), newImg]
-            };
-          }
-          return p;
-        });
-        saveList(updated);
-      };
+    const readAsBase64 = (file) => new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (evt) => resolve({
+        id: 'img-' + Date.now() + Math.random().toString(36).substring(2, 6),
+        name: file.name,
+        url: evt.target.result,
+        uploadedAt: new Date().toLocaleDateString('zh-CN')
+      });
       reader.readAsDataURL(file);
     });
+
+    const newImages = await Promise.all(validFiles.map(readAsBase64));
+
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          images: [...(p.images || []), ...newImages]
+        };
+      }
+      return p;
+    });
+    saveList(updated);
     e.target.value = '';
   };
 
-  // Handle Document Upload (PDF, Word, Spec sheets, manuals)
-  const handleDocumentUpload = (e) => {
+  // Handle Document Upload - 采用 Promise.all 完美支持一次并发批量上传多个说明书文件
+  const handleDocumentUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length || !activeProduct) return;
 
-    files.forEach(file => {
+    const readAsBase64 = (file) => new Promise((resolve) => {
       const reader = new FileReader();
-      reader.onload = (evt) => {
-        const base64 = evt.target.result;
-        const newDoc = {
-          id: 'doc-' + Date.now() + Math.random().toString(36).substring(2, 6),
-          name: file.name,
-          size: (file.size / 1024).toFixed(1) + ' KB',
-          url: base64,
-          uploadedAt: new Date().toLocaleDateString('zh-CN')
-        };
-
-        const updated = knowledgeList.map(p => {
-          if (p.id === activeProduct.id) {
-            return {
-              ...p,
-              documents: [...(p.documents || []), newDoc]
-            };
-          }
-          return p;
-        });
-        saveList(updated);
-      };
+      reader.onload = (evt) => resolve({
+        id: 'doc-' + Date.now() + Math.random().toString(36).substring(2, 6),
+        name: file.name,
+        size: (file.size / 1024).toFixed(1) + ' KB',
+        url: evt.target.result,
+        uploadedAt: new Date().toLocaleDateString('zh-CN')
+      });
       reader.readAsDataURL(file);
     });
+
+    const newDocs = await Promise.all(files.map(readAsBase64));
+
+    const updated = knowledgeList.map(p => {
+      if (p.id === activeProduct.id) {
+        return {
+          ...p,
+          documents: [...(p.documents || []), ...newDocs]
+        };
+      }
+      return p;
+    });
+    saveList(updated);
     e.target.value = '';
   };
 
@@ -369,28 +387,72 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
     saveList(updated);
   };
 
-  // Add / Create New Product Model
+  // 打开“新建产品型号”专属模态框
   const handleCreateNewProduct = () => {
-    const model = prompt('请输入新产品型号（如 PKM-A03）：');
-    if (!model) return;
-    const name = prompt('请输入产品全名：') || model;
-    const category = prompt('请输入产品分类（如 平开门机 / 平移门机）：') || '通用配件';
+    setEditingProductModel({
+      id: null,
+      model: '',
+      name: '',
+      category: '平开门机'
+    });
+    setIsProductModelModalOpen(true);
+  };
 
-    const newItem = {
-      id: 'pk-' + Date.now(),
-      model: model.trim(),
-      name: name.trim(),
-      category: category.trim(),
-      sellingPoints: ['请添加产品核心卖点'],
-      afterSales: [{ question: '常见故障排查说明', answer: '排查指引及售后政策说明' }],
-      marketingScripts: [{ title: '推荐话术', content: '向客户介绍此产品的标准外贸沟通推荐话术。' }],
-      images: [],
-      documents: []
-    };
+  // 打开“编辑产品型号”专属模态框（可改型号、全名、品类分类）
+  const handleOpenEditProductModel = (product, e) => {
+    if (e) e.stopPropagation();
+    setEditingProductModel({
+      id: product.id,
+      model: product.model,
+      name: product.name,
+      category: product.category || '通用配件'
+    });
+    setIsProductModelModalOpen(true);
+  };
 
-    const updated = [newItem, ...knowledgeList];
-    saveList(updated);
-    setSelectedId(newItem.id);
+  // 保存型号编辑或新建
+  const handleSaveProductModel = () => {
+    const modelTrim = editingProductModel.model.trim();
+    if (!modelTrim) {
+      alert('产品型号不能为空！');
+      return;
+    }
+    const nameTrim = editingProductModel.name.trim() || modelTrim;
+    const catTrim = editingProductModel.category.trim() || '通用配件';
+
+    if (editingProductModel.id) {
+      // 更新已有型号
+      const updated = knowledgeList.map(p => {
+        if (p.id === editingProductModel.id) {
+          return {
+            ...p,
+            model: modelTrim,
+            name: nameTrim,
+            category: catTrim
+          };
+        }
+        return p;
+      });
+      saveList(updated);
+    } else {
+      // 新建型号
+      const newItem = {
+        id: 'pk-' + Date.now(),
+        model: modelTrim,
+        name: nameTrim,
+        category: catTrim,
+        sellingPoints: ['请在此处添加本型号的核心竞争卖点与参数亮点'],
+        afterSales: [{ question: '常见问题与排障说明', answer: '指导客户自查步骤及售后零部件支持方案' }],
+        marketingScripts: [{ title: '推荐开场话术', content: '向海外客户推荐此型号产品的标准中英文外贸话术。' }],
+        images: [],
+        documents: []
+      };
+      const updated = [newItem, ...knowledgeList];
+      saveList(updated);
+      setSelectedId(newItem.id);
+    }
+
+    setIsProductModelModalOpen(false);
   };
 
   // Export Knowledge to Excel
@@ -495,19 +557,31 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                   <div
                     key={p.id}
                     onClick={() => setSelectedId(p.id)}
-                    className={`p-3 rounded-xl cursor-pointer transition-all ${
+                    className={`p-3 rounded-xl cursor-pointer transition-all relative group ${
                       isSelected
                         ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 font-bold shadow-2xs'
                         : 'hover:bg-slate-50 border border-transparent'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-100">
-                        {p.model}
-                      </span>
-                      <span className="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                        {p.category}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-100">
+                          {p.model}
+                        </span>
+                        <span className="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+                          {p.category}
+                        </span>
+                      </div>
+                      
+                      {/* 点击去编辑型号按钮 */}
+                      <button
+                        onClick={(e) => handleOpenEditProductModel(p, e)}
+                        className="p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-100/70 transition-all flex items-center gap-0.5 text-[10px] font-semibold"
+                        title="点击编辑此型号基本信息"
+                      >
+                        <Edit3 className="w-3 h-3" />
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity">编辑</span>
+                      </button>
                     </div>
                     <div className="text-xs text-slate-800 font-medium truncate">
                       {p.name}
@@ -542,6 +616,14 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                     <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
                       {activeProduct.category}
                     </span>
+                    <button
+                      onClick={(e) => handleOpenEditProductModel(activeProduct, e)}
+                      className="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg font-semibold flex items-center gap-1 transition-all"
+                      title="编辑当前型号名称与所属品类"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>编辑型号信息</span>
+                    </button>
                   </div>
                   <p className="text-xs text-slate-400 mt-1">
                     随手查看核心卖点、售后排障指导、外贸跟进话术，随时上传产品照片与技术文档。
@@ -838,28 +920,52 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
 
                   {/* Image Grid */}
                   <div>
-                    <span className="text-xs font-bold text-slate-700 mb-2 block">
-                      📷 产品实拍与结构图 ({(activeProduct.images || []).length})
-                    </span>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-bold text-slate-700">
+                        📷 产品实拍与结构图 ({(activeProduct.images || []).length})
+                      </span>
+                      {(activeProduct.images || []).length > 0 && (
+                        <span className="text-[11px] text-indigo-600 font-medium">
+                          💡 点击任意照片可全屏翻页查看与保存下载
+                        </span>
+                      )}
+                    </div>
+
                     {(activeProduct.images || []).length === 0 ? (
                       <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400 bg-slate-50/50">
-                        暂未上传照片，可点击右上角「上传照片」添加实拍图、尺寸图或结构照片
+                        暂未上传照片，可点击右上角「上传照片」多选批量添加实拍图、尺寸图或结构照片
                       </div>
                     ) : (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        {activeProduct.images.map(img => (
-                          <div key={img.id} className="relative group rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                        {activeProduct.images.map((img, imgIdx) => (
+                          <div 
+                            key={img.id} 
+                            onClick={() => setActiveGalleryIndex(imgIdx)}
+                            className="relative group rounded-xl border border-slate-200 overflow-hidden bg-slate-50 cursor-pointer shadow-xs hover:border-indigo-400 hover:shadow-md transition-all"
+                          >
                             <img
                               src={img.url}
                               alt={img.name}
-                              className="w-full h-28 object-cover"
+                              className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-200"
                             />
-                            <div className="p-1.5 text-[10px] text-slate-600 truncate bg-white">
-                              {img.name}
+                            
+                            {/* Hover Overlay with View Tip */}
+                            <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1 pointer-events-none">
+                              <Eye className="w-4 h-4" />
+                              <span>点击查看与下载</span>
                             </div>
+
+                            <div className="p-1.5 text-[10px] text-slate-600 truncate bg-white font-medium flex items-center justify-between">
+                              <span className="truncate">{img.name}</span>
+                            </div>
+
+                            {/* Delete Button */}
                             <button
-                              onClick={() => handleDeleteImage(img.id)}
-                              className="absolute top-1.5 right-1.5 p-1 rounded-full bg-slate-900/70 hover:bg-rose-600 text-white transition-all opacity-0 group-hover:opacity-100 shadow-sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDeleteImage(img.id);
+                              }}
+                              className="absolute top-1.5 right-1.5 p-1 rounded-full bg-slate-900/70 hover:bg-rose-600 text-white transition-all opacity-0 group-hover:opacity-100 shadow-sm z-10"
                               title="删除图片"
                             >
                               <X className="w-3 h-3" />
@@ -877,31 +983,47 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                     </span>
                     {(activeProduct.documents || []).length === 0 ? (
                       <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400 bg-slate-50/50">
-                        暂无说明书文件，可点击右上角「上传文件/说明书」添加 PDF、Word 或参数表格
+                        暂无说明书文件，可点击右上角「上传文件/说明书」多选批量添加 PDF、Word 或参数表格
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {activeProduct.documents.map(doc => (
-                          <div key={doc.id} className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <FileText className="w-4 h-4 text-blue-600 shrink-0" />
+                          <div key={doc.id} className="p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 hover:bg-white flex items-center justify-between text-xs transition-all shadow-2xs">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                                <FileText className="w-4 h-4" />
+                              </div>
                               <div className="truncate">
-                                <p className="font-semibold text-slate-800 truncate">{doc.name}</p>
-                                <span className="text-[10px] text-slate-400">{doc.size} · {doc.uploadedAt}</span>
+                                <p className="font-bold text-slate-800 truncate">{doc.name}</p>
+                                <span className="text-[10px] text-slate-400">{doc.size} · 上传于 {doc.uploadedAt}</span>
                               </div>
                             </div>
-                            <div className="flex items-center gap-1 shrink-0">
+
+                            <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                              {/* 预览按钮 */}
+                              <button
+                                onClick={() => setActivePreviewDoc(doc)}
+                                className="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors"
+                                title="在线预览此文件"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>预览</span>
+                              </button>
+
+                              {/* 下载按钮 */}
                               <a
                                 href={doc.url}
                                 download={doc.name}
-                                className="p-1 text-slate-500 hover:text-blue-600 rounded"
-                                title="下载文件"
+                                className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                title="下载保存此文件"
                               >
                                 <Download className="w-3.5 h-3.5" />
                               </a>
+
+                              {/* 删除按钮 */}
                               <button
                                 onClick={() => handleDeleteDocument(doc.id)}
-                                className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                                className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                                 title="删除"
                               >
                                 <X className="w-3.5 h-3.5" />
@@ -925,6 +1047,271 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
         </div>
 
       </div>
+
+      {/* ================= 弹窗组件 1: 产品型号编辑 / 新建模态框 ================= */}
+      {isProductModelModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div className="flex items-center gap-2">
+                <Package className="w-4 h-4 text-indigo-600" />
+                <h3 className="font-bold text-slate-900 text-sm">
+                  {editingProductModel.id ? '编辑产品型号基本信息' : '新建产品知识库型号'}
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsProductModelModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-xs">
+              <div>
+                <label className="block text-slate-700 font-bold mb-1.5">
+                  产品型号代码 <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={editingProductModel.model}
+                  onChange={(e) => setEditingProductModel(prev => ({ ...prev, model: e.target.value }))}
+                  placeholder="例如：XH-S6-Pro 或 PKM-C022"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white font-mono font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-700 font-bold mb-1.5">
+                  产品名称 / 规格说明
+                </label>
+                <input
+                  type="text"
+                  value={editingProductModel.name}
+                  onChange={(e) => setEditingProductModel(prev => ({ ...prev, name: e.target.value }))}
+                  placeholder="例如：重型双臂平开门机 (全套) / 智能主板"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-700 font-bold mb-1.5">
+                  所属品类分类
+                </label>
+                <input
+                  type="text"
+                  value={editingProductModel.category}
+                  onChange={(e) => setEditingProductModel(prev => ({ ...prev, category: e.target.value }))}
+                  placeholder="例如：平开门机 / 平移门机 / 直流电机 / 通用配件"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+                <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                  <span className="text-[10px] text-slate-400">快速填入：</span>
+                  {['平开门机', '平移门机', '直流电机', '通用配件', '智能控制箱', '遥控与传感器'].map(cat => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setEditingProductModel(prev => ({ ...prev, category: cat }))}
+                      className="px-2 py-0.5 rounded bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 text-[10px] transition-colors"
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-3 border-t border-slate-100 flex items-center justify-end gap-2 bg-slate-50">
+              <button
+                type="button"
+                onClick={() => setIsProductModelModalOpen(false)}
+                className="px-4 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveProductModel}
+                className="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors"
+              >
+                保存型号信息
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= 弹窗组件 2: 高清照片画廊查看与下载模态框 ================= */}
+      {activeGalleryIndex !== null && activeProduct && (activeProduct.images || [])[activeGalleryIndex] && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden text-white">
+            {/* Gallery Header */}
+            <div className="px-6 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+              <div className="flex items-center gap-2 min-w-0">
+                <Image className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-bold text-sm truncate">
+                  {activeProduct.images[activeGalleryIndex].name}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-xs shrink-0 font-mono">
+                  {activeGalleryIndex + 1} / {activeProduct.images.length}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={activeProduct.images[activeGalleryIndex].url}
+                  download={activeProduct.images[activeGalleryIndex].name}
+                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
+                  title="保存下载原图到本地"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>保存下载原图</span>
+                </a>
+
+                <button
+                  onClick={() => setActiveGalleryIndex(null)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Gallery Image Main Area */}
+            <div className="relative flex-1 flex items-center justify-center p-4 bg-black/40 overflow-hidden min-h-[420px]">
+              <img
+                src={activeProduct.images[activeGalleryIndex].url}
+                alt={activeProduct.images[activeGalleryIndex].name}
+                className="max-h-[68vh] max-w-full object-contain rounded-lg shadow-2xl"
+              />
+
+              {/* Prev Button */}
+              {activeProduct.images.length > 1 && (
+                <button
+                  onClick={() => setActiveGalleryIndex((activeGalleryIndex - 1 + activeProduct.images.length) % activeProduct.images.length)}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white transition-all shadow-lg"
+                  title="上一张照片"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+              )}
+
+              {/* Next Button */}
+              {activeProduct.images.length > 1 && (
+                <button
+                  onClick={() => setActiveGalleryIndex((activeGalleryIndex + 1) % activeProduct.images.length)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white transition-all shadow-lg"
+                  title="下一张照片"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              )}
+            </div>
+
+            {/* Gallery Bottom Bar */}
+            <div className="px-6 py-2.5 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs text-slate-400">
+              <span>型号关联：{activeProduct.model} · {activeProduct.name}</span>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    handleDeleteImage(activeProduct.images[activeGalleryIndex].id);
+                    if (activeProduct.images.length <= 1) {
+                      setActiveGalleryIndex(null);
+                    } else {
+                      setActiveGalleryIndex(prev => Math.max(0, prev - 1));
+                    }
+                  }}
+                  className="text-rose-400 hover:text-rose-300 flex items-center gap-1 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>删除此照片</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= 弹窗组件 3: 技术文件/说明书在线预览模态框 ================= */}
+      {activePreviewDoc && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+            {/* Header */}
+            <div className="px-6 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div className="truncate">
+                  <h3 className="font-bold text-slate-900 text-sm truncate">
+                    {activePreviewDoc.name}
+                  </h3>
+                  <p className="text-[10px] text-slate-400">
+                    大小：{activePreviewDoc.size} · 上传时间：{activePreviewDoc.uploadedAt}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={activePreviewDoc.url}
+                  download={activePreviewDoc.name}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>下载文件到本地</span>
+                </a>
+                <button
+                  onClick={() => setActivePreviewDoc(null)}
+                  className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Preview Content Area */}
+            <div className="p-4 flex-1 overflow-y-auto bg-slate-100/70 flex items-center justify-center min-h-[480px]">
+              {activePreviewDoc.name.toLowerCase().endsWith('.pdf') || (activePreviewDoc.url && activePreviewDoc.url.startsWith('data:application/pdf')) ? (
+                <iframe
+                  src={activePreviewDoc.url}
+                  title={activePreviewDoc.name}
+                  className="w-full h-[72vh] rounded-xl border border-slate-300 bg-white shadow-inner"
+                />
+              ) : activePreviewDoc.name.toLowerCase().match(/\.(jpg|jpeg|png|webp|gif|svg)$/) || (activePreviewDoc.url && activePreviewDoc.url.startsWith('data:image/')) ? (
+                <div className="text-center">
+                  <img
+                    src={activePreviewDoc.url}
+                    alt={activePreviewDoc.name}
+                    className="max-h-[65vh] max-w-full object-contain rounded-xl shadow-md border border-slate-200"
+                  />
+                </div>
+              ) : (
+                <div className="max-w-md p-8 bg-white rounded-2xl border border-slate-200 shadow-md text-center space-y-4">
+                  <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto">
+                    <FileSpreadsheet className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-800 text-sm mb-1">{activePreviewDoc.name}</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      该文档格式已完整保存在工作台中。点击下方按钮可立即保存到电脑并在本地 Office / WPS 软件中直接打开查看。
+                    </p>
+                  </div>
+                  <a
+                    href={activePreviewDoc.url}
+                    download={activePreviewDoc.name}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition-all w-full"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>立即下载并打开</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
