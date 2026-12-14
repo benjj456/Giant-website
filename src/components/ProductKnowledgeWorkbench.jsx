@@ -21,9 +21,13 @@ import {
   ExternalLink,
   ChevronLeft,
   ChevronRight,
-  Maximize2
+  Maximize2,
+  Layers,
+  Filter,
+  SlidersHorizontal
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
+import { CATALOG_PRODUCTS } from '../data/productKnowledgeCatalog';
 
 // 初始默认产品知识库（卖点、售后FAQ与排障、营销话术，可随业务随时新增、编辑、导入文件和照片）
 const DEFAULT_PRODUCT_KNOWLEDGE = [
@@ -123,17 +127,77 @@ const DEFAULT_PRODUCT_KNOWLEDGE = [
 
 const STORAGE_KEY = 'yxl_product_knowledge_hub_v1';
 
-export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
-  const [knowledgeList, setKnowledgeList] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return DEFAULT_PRODUCT_KNOWLEDGE;
-  });
+// 预定义品类快速筛选标签
+const CATEGORY_TABS = [
+  '全部',
+  '平移门开门机',
+  '平开门开门机',
+  '智能自动道闸',
+  '电动智能开窗器',
+  '智能控制主板',
+  '无线接收器与控制器',
+  '无线遥控器与复制器',
+  '安全传感器与智能配件',
+  '大门五金与传动配件'
+];
 
-  const [selectedId, setSelectedId] = useState(DEFAULT_PRODUCT_KNOWLEDGE[0].id);
-  const [activeSection, setActiveSection] = useState('ALL'); // 'ALL' | 'POINTS' | 'AFTER_SALES' | 'SCRIPTS' | 'MEDIA'
+// 智能初始化并融合 2026 官方产品目录 176 个型号与用户本地数据（绝不覆盖用户已上传的照片与文档）
+function initializeKnowledgeList() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const savedMap = new Map();
+        parsed.forEach(p => {
+          if (p.model) savedMap.set(p.model.trim().toLowerCase(), p);
+        });
+
+        // 以官方 176 个目录型号为骨干，补齐参数与页码，并保留用户的自定义图片与附件
+        const merged = CATALOG_PRODUCTS.map(catItem => {
+          const key = catItem.model.trim().toLowerCase();
+          if (savedMap.has(key)) {
+            const userP = savedMap.get(key);
+            savedMap.delete(key);
+            return {
+              ...catItem,
+              images: (userP.images && userP.images.length > 0) ? userP.images : (catItem.images || []),
+              documents: (userP.documents && userP.documents.length > 0) ? userP.documents : (catItem.documents || []),
+              afterSales: (userP.afterSales && userP.afterSales.length > 0) ? userP.afterSales : catItem.afterSales,
+              marketingScripts: (userP.marketingScripts && userP.marketingScripts.length > 0) ? userP.marketingScripts : catItem.marketingScripts
+            };
+          }
+          return catItem;
+        });
+
+        // 加上用户可能自行新建的非目录自定义型号
+        savedMap.forEach(customP => {
+          merged.push(customP);
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        return merged;
+      }
+    }
+  } catch (e) {
+    console.warn('Initialize knowledge list notice:', e);
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(CATALOG_PRODUCTS));
+  } catch (e) {}
+  return CATALOG_PRODUCTS;
+}
+
+export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
+  const [knowledgeList, setKnowledgeList] = useState(initializeKnowledgeList);
+
+  const [selectedId, setSelectedId] = useState(() => {
+    const s6 = CATALOG_PRODUCTS.find(p => p.model === 'XH-S6-Pro');
+    return s6 ? s6.id : CATALOG_PRODUCTS[0].id;
+  });
+  const [activeSection, setActiveSection] = useState('ALL'); // 'ALL' | 'SPECS' | 'POINTS' | 'AFTER_SALES' | 'SCRIPTS' | 'MEDIA'
+  const [selectedCategoryTab, setSelectedCategoryTab] = useState('全部');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedKey, setCopiedKey] = useState(null);
 
@@ -176,17 +240,27 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
   }, [knowledgeList, selectedId]);
 
   const filteredProducts = useMemo(() => {
-    if (!searchQuery.trim()) return knowledgeList;
-    const q = searchQuery.toLowerCase();
-    return knowledgeList.filter(p => 
-      p.model.toLowerCase().includes(q) ||
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
+    let list = knowledgeList;
+    if (selectedCategoryTab && selectedCategoryTab !== '全部') {
+      list = list.filter(p => p.category === selectedCategoryTab);
+    }
+    if (!searchQuery.trim()) return list;
+
+    const q = searchQuery.toLowerCase().trim();
+    return list.filter(p => 
+      (p.model && p.model.toLowerCase().includes(q)) ||
+      (p.name && p.name.toLowerCase().includes(q)) ||
+      (p.category && p.category.toLowerCase().includes(q)) ||
+      (p.catalogPage && String(p.catalogPage).includes(q)) ||
+      (p.specifications && p.specifications.some(sp => 
+        (sp.key && sp.key.toLowerCase().includes(q)) || 
+        (sp.value && sp.value.toLowerCase().includes(q))
+      )) ||
       (p.sellingPoints && p.sellingPoints.some(pt => pt.toLowerCase().includes(q))) ||
       (p.afterSales && p.afterSales.some(f => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))) ||
       (p.marketingScripts && p.marketingScripts.some(s => s.title.toLowerCase().includes(q) || s.content.toLowerCase().includes(q)))
     );
-  }, [knowledgeList, searchQuery]);
+  }, [knowledgeList, selectedCategoryTab, searchQuery]);
 
   const copyToClipboard = (text, key) => {
     navigator.clipboard.writeText(text);
@@ -459,6 +533,7 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
   const handleExportKnowledge = () => {
     const rows = [];
     knowledgeList.forEach(p => {
+      const specText = (p.specifications || []).map(s => `${s.key}: ${s.value}`).join('\n');
       const spText = (p.sellingPoints || []).join('\n• ');
       const faqText = (p.afterSales || []).map(f => `问：${f.question}\n答：${f.answer}`).join('\n\n');
       const scriptText = (p.marketingScripts || []).map(s => `【${s.title}】\n${s.content}`).join('\n\n');
@@ -467,6 +542,8 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
         '产品型号': p.model,
         '产品名称': p.name,
         '所属品类': p.category,
+        '2026目录页码': p.catalogPage ? `P${p.catalogPage}` : '-',
+        '官方技术规格参数': specText,
         '产品核心卖点': spText ? '• ' + spText : '',
         '售后常见问题与排障FAQ': faqText,
         '营销与沟通转化话术': scriptText,
@@ -477,7 +554,7 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, '产品卖点与售后话术');
-    XLSX.writeFile(wb, `产品卖点售后与营销话术库_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    XLSX.writeFile(wb, `2026产品目录全量型号与参数知识库_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   return (
@@ -527,6 +604,9 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
               <div className="flex items-center gap-2">
                 <Package className="w-4 h-4 text-indigo-600" />
                 <h3 className="font-bold text-slate-800 text-sm">产品知识库型号</h3>
+                <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono font-bold text-[11px]">
+                  共 {knowledgeList.length} 款
+                </span>
               </div>
               <button
                 onClick={handleCreateNewProduct}
@@ -537,63 +617,113 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
               </button>
             </div>
 
-            {/* Search */}
+            {/* Search Input */}
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="搜索型号、名称或卖点关键词..."
+                placeholder="搜索型号、名称或参数 (如 220V, 600KGS, WiFi)..."
                 className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex items-center gap-1 overflow-x-auto pb-1 text-[11px] no-scrollbar">
+              {CATEGORY_TABS.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategoryTab(cat)}
+                  className={`px-2.5 py-1 rounded-lg shrink-0 font-medium transition-colors ${
+                    selectedCategoryTab === cat
+                      ? 'bg-indigo-600 text-white font-bold shadow-2xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
 
             {/* Product List */}
-            <div className="divide-y divide-slate-100 max-h-[550px] overflow-y-auto space-y-1">
-              {filteredProducts.map(p => {
-                const isSelected = p.id === selectedId;
-                return (
-                  <div
-                    key={p.id}
-                    onClick={() => setSelectedId(p.id)}
-                    className={`p-3 rounded-xl cursor-pointer transition-all relative group ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 font-bold shadow-2xs'
-                        : 'hover:bg-slate-50 border border-transparent'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-100">
-                          {p.model}
-                        </span>
-                        <span className="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                          {p.category}
-                        </span>
+            <div className="divide-y divide-slate-100 max-h-[520px] overflow-y-auto space-y-1">
+              {filteredProducts.length === 0 ? (
+                <div className="p-8 text-center text-xs text-slate-400">
+                  未找到匹配产品，请尝试其他型号或参数关键词
+                </div>
+              ) : (
+                filteredProducts.map(p => {
+                  const isSelected = p.id === selectedId;
+                  const keySpecs = (p.specifications || []).slice(0, 2);
+                  return (
+                    <div
+                      key={p.id}
+                      onClick={() => setSelectedId(p.id)}
+                      className={`p-3 rounded-xl cursor-pointer transition-all relative group ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 font-bold shadow-2xs'
+                          : 'hover:bg-slate-50 border border-transparent'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-xs font-mono font-bold text-indigo-900 bg-white px-2 py-0.5 rounded border border-indigo-100 shadow-2xs">
+                            {p.model}
+                          </span>
+                          <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                            {p.category}
+                          </span>
+                          {p.catalogPage && (
+                            <span className="text-[10px] text-amber-700 bg-amber-50 border border-amber-200/60 px-1 py-0.2 rounded font-mono">
+                              P{p.catalogPage}
+                            </span>
+                          )}
+                        </div>
+                        
+                        {/* 点击去编辑型号按钮 */}
+                        <button
+                          onClick={(e) => handleOpenEditProductModel(p, e)}
+                          className="p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-100/70 transition-all flex items-center gap-0.5 text-[10px] font-semibold"
+                          title="点击编辑此型号基本信息"
+                        >
+                          <Edit3 className="w-3 h-3" />
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity">编辑</span>
+                        </button>
                       </div>
-                      
-                      {/* 点击去编辑型号按钮 */}
-                      <button
-                        onClick={(e) => handleOpenEditProductModel(p, e)}
-                        className="p-1 rounded-md text-slate-400 hover:text-indigo-600 hover:bg-indigo-100/70 transition-all flex items-center gap-0.5 text-[10px] font-semibold"
-                        title="点击编辑此型号基本信息"
-                      >
-                        <Edit3 className="w-3 h-3" />
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity">编辑</span>
-                      </button>
+
+                      <div className="text-xs text-slate-800 font-medium truncate">
+                        {p.name}
+                      </div>
+
+                      {/* 关键技术参数速览 */}
+                      {keySpecs.length > 0 && (
+                        <div className="mt-1 flex items-center gap-1.5 flex-wrap text-[10px] text-slate-500 font-mono">
+                          {keySpecs.map((s, sIdx) => (
+                            <span key={sIdx} className="bg-slate-100/80 px-1.5 py-0.2 rounded text-slate-600 truncate max-w-[140px]">
+                              {s.key}: {s.value}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex items-center gap-3 mt-1.5 text-[10px] text-slate-400">
+                        <span>{(p.specifications || []).length} 项技术参数</span>
+                        <span>{(p.images || []).length} 张照片</span>
+                        <span>{(p.documents || []).length} 份文档</span>
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-800 font-medium truncate">
-                      {p.name}
-                    </div>
-                    <div className="flex items-center gap-3 mt-1.5 text-[10px] text-slate-400">
-                      <span>{(p.sellingPoints || []).length} 条卖点</span>
-                      <span>{(p.afterSales || []).length} 条售后FAQ</span>
-                      <span>{(p.images || []).length} 张照片</span>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
@@ -631,9 +761,10 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                 </div>
 
                 {/* Sub Tab Switcher */}
-                <div className="flex items-center bg-slate-100 p-1 rounded-xl gap-1 text-xs font-semibold">
+                <div className="flex items-center bg-slate-100 p-1 rounded-xl gap-1 text-xs font-semibold overflow-x-auto no-scrollbar">
                   {[
                     { id: 'ALL', label: '全部' },
+                    { id: 'SPECS', label: '📊 技术规格参数' },
                     { id: 'POINTS', label: '💎 核心卖点' },
                     { id: 'AFTER_SALES', label: '🔧 售后排障' },
                     { id: 'SCRIPTS', label: '💬 营销话术' },
@@ -642,7 +773,7 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                     <button
                       key={tab.id}
                       onClick={() => setActiveSection(tab.id)}
-                      className={`px-3 py-1.5 rounded-lg transition-all ${
+                      className={`px-3 py-1.5 rounded-lg transition-all shrink-0 ${
                         activeSection === tab.id
                           ? 'bg-white text-indigo-700 shadow-xs font-bold'
                           : 'text-slate-600 hover:text-slate-900'
@@ -653,6 +784,90 @@ export default function ProductKnowledgeWorkbench({ onNavigateTab }) {
                   ))}
                 </div>
               </div>
+
+              {/* 0. Technical Specifications Section (全量技术规格参数表) */}
+              {(activeSection === 'ALL' || activeSection === 'SPECS') && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-4 bg-indigo-600 rounded" />
+                      <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <span>官方技术规格参数表</span>
+                        <span className="text-xs font-normal text-slate-400">
+                          ({(activeProduct.specifications || []).length} 项完整参数)
+                        </span>
+                      </h3>
+                      {activeProduct.catalogPage && (
+                        <span className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-mono font-bold">
+                          📖 2026产品目录 P{activeProduct.catalogPage}
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        const specText = (activeProduct.specifications || [])
+                          .map(s => `${s.key}: ${s.value}`)
+                          .join('\n');
+                        const fullCopy = `【${activeProduct.model} 产品技术参数】\n品类: ${activeProduct.category}\n${specText}`;
+                        copyToClipboard(fullCopy, 'all-specs');
+                      }}
+                      className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all"
+                      title="复制完整参数规格用于外贸客户沟通"
+                    >
+                      {copiedKey === 'all-specs' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">已复制全套参数</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>一键复制全套技术参数</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {(activeProduct.specifications || []).length === 0 ? (
+                    <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400 bg-slate-50/50">
+                      该型号暂未录入单独参数表格，可点击右上角「编辑型号信息」补充技术参数。
+                    </div>
+                  ) : (
+                    <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                            <th className="py-2.5 px-4 w-1/3">技术参数项目 (Specification Item)</th>
+                            <th className="py-2.5 px-4 w-2/3">标准规格值 (Parameter Value)</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {activeProduct.specifications.map((spec, sIdx) => (
+                            <tr
+                              key={sIdx}
+                              onClick={() => copyToClipboard(`${spec.key}: ${spec.value}`, `sp-${sIdx}`)}
+                              className="hover:bg-indigo-50/50 cursor-pointer transition-colors group"
+                              title="点击单行即可快捷复制此项参数"
+                            >
+                              <td className="py-2 px-4 font-semibold text-slate-700 font-mono text-[11px] bg-slate-50/30">
+                                {spec.key}
+                              </td>
+                              <td className="py-2 px-4 text-slate-900 font-medium flex items-center justify-between gap-2">
+                                <span className="font-mono">{spec.value}</span>
+                                <span className="opacity-0 group-hover:opacity-100 text-[10px] text-indigo-600 flex items-center gap-0.5 shrink-0 transition-opacity">
+                                  {copiedKey === `sp-${sIdx}` ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                                  <span>{copiedKey === `sp-${sIdx}` ? '已复制' : '复制'}</span>
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* 1. Selling Points Section */}
               {(activeSection === 'ALL' || activeSection === 'POINTS') && (
